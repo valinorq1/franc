@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>French Data Viewer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #e8e8e8;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background: #e8e8e8;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        thead {
+            background: #f5f5f5;
+        }
+
+        th {
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 500;
+            color: #333;
+            border-bottom: 1px solid #ddd;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 12px 16px;
+            border-bottom: 1px solid #f0f0f0;
+            color: #333;
+            font-size: 13px;
+        }
+
+        tr.main-row {
+            transition: background-color 0.15s;
+            cursor: pointer;
+            background: white;
+        }
+
+        tr.main-row:hover {
+            background-color: #fafafa;
+        }
+
+        .expand-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+        }
+
+        .expand-btn svg {
+            transition: transform 0.2s;
+            width: 18px;
+            height: 18px;
+        }
+
+        .expand-btn.expanded svg {
+            transform: rotate(180deg);
+        }
+
+        .pack-id {
+            font-weight: 600;
+            color: #333;
+            font-size: 13px;
+        }
+
+        .status {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .price {
+            font-weight: 500;
+            color: #ff6b35;
+            font-size: 13px;
+        }
+
+        .salaires-list {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #333;
+        }
+
+        .salaires-list div {
+            margin-bottom: 2px;
+        }
+
+        .details-row {
+            display: none;
+            background: #f5f5f5;
+        }
+
+        .details-row.show {
+            display: table-row;
+        }
+
+        .details-content {
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .commentaire-section {
+            background: white;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .commentaire-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .commentaire-text {
+            font-size: 13px;
+            color: #666;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .detail-section {
+            background: white;
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .detail-section h3 {
+            color: #4a90e2;
+            margin-bottom: 12px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .detail-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 10px;
+            font-size: 13px;
+        }
+
+        .detail-label {
+            font-weight: 400;
+            color: #333;
+        }
+
+        .detail-value {
+            color: #666;
+        }
+
+        .detail-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 500;
+            background: #4a90e2;
+            color: white;
+        }
+
+        .detail-badge.non {
+            background: #e0e0e0;
+            color: #666;
+        }
+
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .info-table th {
+            background: #fafafa;
+            padding: 8px;
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .info-table td {
+            padding: 8px;
+            font-size: 12px;
+            color: #666;
+            border: 1px solid #e0e0e0;
+        }
+
+        .tags {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            font-size: 11px;
+            color: #666;
+            background: #fafafa;
+        }
+
+        .tag.highlight {
+            background: #f0f0f0;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            font-size: 16px;
+            color: #666;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="table-container">
+            <div id="loading" class="loading">Chargement des données...</div>
+            <table id="dataTable" style="display: none;">
+                <thead>
+                    <tr>
+                        <th style="width: 50px;"></th>
+                        <th style="width: 120px;">Pack</th>
+                        <th style="width: 120px;">Statut</th>
+                        <th style="width: 120px;">Prix</th>
+                        <th>Salaires</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Fonction pour formater les nombres avec des espaces
+        function formatNumber(num) {
+            if (!num) return '-';
+            return new Intl.NumberFormat('fr-FR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }).format(num);
+        }
+
+        // Fonction pour formater les prix en euros
+        function formatPrice(price) {
+            return formatNumber(price) + ' €';
+        }
+
+        // Fonction pour formater les mois
+        function formatMonth(mois) {
+            const moisMap = {
+                '1': 'Jan', '2': 'Fév', '3': 'Mar', '4': 'Avr',
+                '5': 'Mai', '6': 'Juin', '7': 'Juil', '8': 'Août',
+                '9': 'Sep', '10': 'Oct', '11': 'Nov', '12': 'Déc'
+            };
+            return moisMap[mois] || mois;
+        }
+
+        // Fonction pour obtenir les salaires d'un client
+        function getSalaires(customers) {
+            if (!customers || customers.length === 0) return '';
+            
+            const salaires = [];
+            customers.forEach(customer => {
+                if (customer.pay && customer.pay.length > 0) {
+                    customer.pay.forEach(p => {
+                        if (p.salaire && p.mois && p.annee) {
+                            salaires.push({
+                                mois: p.mois,
+                                annee: p.annee,
+                                salaire: p.salaire
+                            });
+                        }
+                    });
+                }
+            });
+
+            // Trier par année et mois
+            salaires.sort((a, b) => {
+                if (a.annee !== b.annee) return a.annee - b.annee;
+                return parseInt(a.mois) - parseInt(b.mois);
+            });
+
+            return salaires.map(s => 
+                `<div>${formatMonth(s.mois)} ${s.annee}: ${formatPrice(s.salaire)}</div>`
+            ).join('');
+        }
+
+        // Fonction pour créer le contenu des détails
+        function createDetailsContent(item) {
+            let html = '<div class="details-content">';
+
+            // Commentaire
+            html += `
+                <div class="commentaire-section">
+                    <div class="commentaire-title">Commentaire</div>
+                    <div class="commentaire-text">${item.commentaire || '-'}</div>
+                </div>
+            `;
+
+            // Pour chaque client
+            if (item.customers && item.customers.length > 0) {
+                item.customers.forEach((customer, idx) => {
+                    html += '<div class="details-grid">';
+                    
+                    // Colonne gauche: Identité
+                    html += '<div class="detail-section"><h3>Identité</h3>';
+                    
+                    if (customer.identity && customer.identity.length > 0) {
+                        const identity = customer.identity[0];
+                        html += `
+                            <div class="detail-row">
+                                <div><span class="detail-label">Type de document</span></div>
+                                <div><span class="detail-label">Qualité</span></div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-value">${identity.type_doc || '-'}</div>
+                                <div class="detail-value">${identity.qualite || '-'}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-label">Noir et Blanc</span></div>
+                                <div><span class="detail-label">Année de naissance</span></div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-badge ${identity.noiretblanc ? 'oui' : 'non'}">${identity.noiretblanc ? 'Oui' : 'Non'}</span></div>
+                                <div class="detail-value">${identity.birthdate || '-'}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-label">Type</span></div>
+                                <div><span class="detail-label">Pays</span></div>
+                            </div>
+                            <div class="detail-row">
+                                <div class="detail-value">${identity.race || 'N/A'}</div>
+                                <div class="detail-value">${identity.country || '-'}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-label">4 bords visibles</span></div>
+                                <div><span class="detail-label">Civilité</span></div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-badge ${identity['4_bords_visibles'] ? 'oui' : 'non'}">${identity['4_bords_visibles'] ? 'Oui' : 'Non'}</span></div>
+                                <div class="detail-value">${identity.civilite || '-'}</div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-label">Document supplémentaire</span></div>
+                                <div><span class="detail-label">Année d'expiration</span></div>
+                            </div>
+                            <div class="detail-row">
+                                <div><span class="detail-badge ${identity.autre_doc ? 'oui' : 'non'}">${identity.autre_doc ? 'Oui' : 'Non'}</span></div>
+                                <div class="detail-value">${identity.expiry_date || '-'}</div>
+                            </div>
+                        `;
+                    }
+                    
+                    html += '</div>';
+
+                    // Colonne droite
+                    html += '<div class="right-column">';
+
+                    // Informations fiscales
+                    html += '<div class="detail-section"><h3>Informations fiscales</h3>';
+                    if (customer.tax && customer.tax.length > 0) {
+                        const tax = customer.tax[0];
+                        html += `
+                            <table class="info-table">
+                                <thead>
+                                    <tr>
+                                        <th>Année</th>
+                                        <th>Revenu</th>
+                                        <th>Parts</th>
+                                        <th>Domiciliation</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>${tax.annee_impots || '-'}</td>
+                                        <td>${formatPrice(tax.revenu)}</td>
+                                        <td>${tax.parts || '-'}</td>
+                                        <td>${tax.domiciliation || '-'}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div style="margin-top: 8px; font-size: 12px; color: #666;">
+                                PDF : <span class="detail-badge ${tax.pdf ? 'oui' : 'non'}">${tax.pdf ? 'Oui' : 'Non'}</span>
+                            </div>
+                        `;
+                    }
+                    html += '</div>';
+
+                    // Bulletin de paie
+                    html += '<div class="detail-section"><h3>Bulletin de paie</h3>';
+                    if (customer.pay && customer.pay.length > 0) {
+                        html += `
+                            <table class="info-table">
+                                <thead>
+                                    <tr>
+                                        <th>Année</th>
+                                        <th>Mois</th>
+                                        <th>Montant</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                        `;
+                        customer.pay.forEach(p => {
+                            if (p.salaire && p.mois && p.annee) {
+                                html += `
+                                    <tr>
+                                        <td>${p.annee}</td>
+                                        <td>${formatMonth(p.mois)}</td>
+                                        <td>${formatPrice(p.salaire)}</td>
+                                    </tr>
+                                `;
+                            }
+                        });
+                        html += `
+                                </tbody>
+                            </table>
+                            <div class="tags">
+                                <span class="tag">QR Code</span>
+                                <span class="tag">Absent</span>
+                                <span class="tag">PDF</span>
+                                <span class="tag">${customer.pay_pdf ? 'Oui' : 'Non'}</span>
+                                <span class="tag">Banque</span>
+                                <span class="tag">${customer.code_banque || 'N/A'}</span>
+                                <span class="tag">Ancienneté</span>
+                                <span class="tag">${customer.anciennete || 'N/A'}</span>
+                            </div>
+                        `;
+                    }
+                    html += '</div>';
+
+                    html += '</div>'; // right-column
+                    html += '</div>'; // details-grid
+                });
+            }
+
+            html += '</div>';
+            return html;
+        }
+
+        // Fonction pour basculer les détails
+        function toggleDetails(button, rowId) {
+            const detailsRow = document.getElementById(`details-${rowId}`);
+            button.classList.toggle('expanded');
+            detailsRow.classList.toggle('show');
+        }
+
+        // Fonction pour rendre la table
+        function renderTable(data) {
+            const tbody = document.getElementById('tableBody');
+            tbody.innerHTML = '';
+
+            data.forEach((item, index) => {
+                // Ligne principale
+                const mainRow = document.createElement('tr');
+                mainRow.className = 'main-row';
+                mainRow.innerHTML = `
+                    <td>
+                        <button class="expand-btn" onclick="toggleDetails(this, ${index})">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </button>
+                    </td>
+                    <td><span class="pack-id">${item.pack_id}</span></td>
+                    <td><span class="status">${item.statut}</span></td>
+                    <td><span class="price">${formatPrice(item.price)}</span></td>
+                    <td><div class="salaires-list">${getSalaires(item.customers) || '<span style="color:#999">-</span>'}</div></td>
+                `;
+                tbody.appendChild(mainRow);
+
+                // Ligne de détails
+                const detailsRow = document.createElement('tr');
+                detailsRow.className = 'details-row';
+                detailsRow.id = `details-${index}`;
+                detailsRow.innerHTML = `
+                    <td colspan="5">
+                        ${createDetailsContent(item)}
+                    </td>
+                `;
+                tbody.appendChild(detailsRow);
+            });
+
+            // Afficher la table
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('dataTable').style.display = 'table';
+        }
+
+        // Charger les données
+        fetch('example_100.json')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Erreur de chargement du fichier JSON');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Données chargées:', data);
+                renderTable(data);
+            })
+            .catch(error => {
+                console.error('Erreur:', error);
+                document.getElementById('loading').innerHTML = `
+                    <div style="color: #dc3545;">
+                        ❌ Erreur de chargement: ${error.message}
+                        <br><br>
+                        <small>Assurez-vous que le fichier example_100.json est dans le même dossier.</small>
+                    </div>
+                `;
+            });
+    </script>
+</body>
+</html>

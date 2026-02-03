@@ -1,0 +1,672 @@
+[
+  {
+    "id": 3675,
+    "created_at": "2026-02-02T17:04:24.704037+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0555",
+    "commentaire": "tf 2025",
+    "customers": [
+      {
+        "id": 3514,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 12021
+          },
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 24287
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 12021
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 4,
+            "revenu": 196550,
+            "autre_doc": false,
+            "situation": "M",
+            "annee_impots": 2025,
+            "domiciliation": 45
+          }
+        ],
+        "pack_id": "C0555",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3481,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "HD",
+            "civilite": "Homme",
+            "type_doc": "Passeport",
+            "autre_doc": false,
+            "birthdate": 1979,
+            "expiry_date": 2027,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T17:04:24.704037+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3674,
+    "created_at": "2026-02-02T17:02:23.038683+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0554",
+    "commentaire": "bilan insee tf 2025",
+    "customers": [
+      {
+        "id": 3513,
+        "pay": [
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          },
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          },
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 2,
+            "revenu": 173000,
+            "autre_doc": false,
+            "situation": "D",
+            "annee_impots": 2025,
+            "domiciliation": 54
+          }
+        ],
+        "pack_id": "C0554",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3480,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "Moyenne",
+            "civilite": "Homme",
+            "type_doc": "CNI FR (Nouvelle)",
+            "autre_doc": false,
+            "birthdate": 1969,
+            "expiry_date": 2032,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T17:02:23.038683+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3673,
+    "created_at": "2026-02-02T16:59:56.251924+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0553",
+    "commentaire": "tf 2025",
+    "customers": [
+      {
+        "id": 3512,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 4797
+          },
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 4661
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 4686
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 1.5,
+            "revenu": 64615,
+            "autre_doc": false,
+            "situation": "D",
+            "annee_impots": 2025,
+            "domiciliation": 1
+          }
+        ],
+        "pack_id": "C0553",
+        "pay_pdf": false,
+        "has_iban": true,
+        "identity": [
+          {
+            "id": 3479,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "Moyenne",
+            "civilite": "Femme",
+            "type_doc": "Passeport",
+            "autre_doc": false,
+            "birthdate": 1972,
+            "expiry_date": 2031,
+            "noiretblanc": false,
+            "4_bords_visibles": false
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T16:59:56.251924+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": "10278",
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3672,
+    "created_at": "2026-02-02T16:58:05.811355+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0552",
+    "commentaire": "tf 2025",
+    "customers": [
+      {
+        "id": 3511,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 4633
+          },
+          {
+            "mois": "1",
+            "annee": 2025,
+            "salaire": 15641
+          },
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 4711
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 2.25,
+            "revenu": 85921,
+            "autre_doc": false,
+            "situation": "D",
+            "annee_impots": 2025,
+            "domiciliation": 1
+          }
+        ],
+        "pack_id": "C0552",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3478,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "Moyenne",
+            "civilite": "Homme",
+            "type_doc": "CNI FR (Ancienne)",
+            "autre_doc": false,
+            "birthdate": 1974,
+            "expiry_date": 2032,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T16:58:05.811355+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3671,
+    "created_at": "2026-02-02T16:55:47.549464+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0551Ddoc",
+    "commentaire": "2d doc mme ok + cni mr + bs mr + jdd",
+    "customers": [
+      {
+        "id": 3510,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 11600
+          },
+          {
+            "mois": "9",
+            "annee": 2025,
+            "salaire": 5645
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 6215
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 3,
+            "revenu": 230000,
+            "autre_doc": false,
+            "situation": "M",
+            "annee_impots": 2025,
+            "domiciliation": 78
+          }
+        ],
+        "pack_id": "C0551Ddoc",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3477,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "HD",
+            "civilite": "Femme",
+            "type_doc": "CNI FR (Nouvelle)",
+            "autre_doc": false,
+            "birthdate": 1966,
+            "expiry_date": 2035,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T16:55:47.549464+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3670,
+    "created_at": "2026-02-02T16:51:32.741321+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0550",
+    "commentaire": "jdd",
+    "customers": [
+      {
+        "id": 3509,
+        "pay": [
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 2332
+          },
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 2691
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 2228
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 2.5,
+            "revenu": 81750,
+            "autre_doc": false,
+            "situation": "M",
+            "annee_impots": 2025,
+            "domiciliation": 75
+          }
+        ],
+        "pack_id": "C0550",
+        "pay_pdf": false,
+        "has_iban": true,
+        "identity": [
+          {
+            "id": 3476,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "Moyenne",
+            "civilite": "Femme",
+            "type_doc": "Passeport",
+            "autre_doc": false,
+            "birthdate": 1968,
+            "expiry_date": 2026,
+            "noiretblanc": false,
+            "4_bords_visibles": false
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T16:51:32.741321+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": true,
+        "code_banque": "17515",
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3669,
+    "created_at": "2026-02-02T15:54:40.216782+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "L0105",
+    "commentaire": "JDD",
+    "customers": [
+      {
+        "id": 3508,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 11936
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 6878
+          },
+          {
+            "mois": "9",
+            "annee": 2025,
+            "salaire": 6305
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 2,
+            "revenu": 102110,
+            "autre_doc": false,
+            "situation": "D",
+            "annee_impots": 2025,
+            "domiciliation": 92
+          }
+        ],
+        "pack_id": "L0105",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3475,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "HD",
+            "civilite": "Femme",
+            "type_doc": "Passeport",
+            "autre_doc": false,
+            "birthdate": 1972,
+            "expiry_date": null,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T15:54:40.216782+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "COCA COLA",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3667,
+    "created_at": "2026-02-02T15:18:55.867038+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0548",
+    "commentaire": "cni mme bs dec mme jdd ",
+    "customers": [
+      {
+        "id": 3506,
+        "pay": [
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 2788
+          },
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 5720
+          },
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 3010
+          }
+        ],
+        "tax": [
+          {
+            "pdf": true,
+            "parts": 2.5,
+            "revenu": 71800,
+            "autre_doc": false,
+            "situation": "M",
+            "annee_impots": 2025,
+            "domiciliation": 35
+          }
+        ],
+        "pack_id": "C0548",
+        "pay_pdf": false,
+        "has_iban": true,
+        "identity": [
+          {
+            "id": 3473,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "Moyenne",
+            "civilite": "Homme",
+            "type_doc": "CNI FR (Ancienne)",
+            "autre_doc": true,
+            "birthdate": 1970,
+            "expiry_date": 2021,
+            "noiretblanc": false,
+            "4_bords_visibles": false
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T15:18:55.867038+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": "13606",
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3666,
+    "created_at": "2026-02-02T15:12:52.159708+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0547",
+    "commentaire": "bilan kbis jdd",
+    "customers": [
+      {
+        "id": 3505,
+        "pay": [
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          },
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          },
+          {
+            "mois": null,
+            "annee": 2025,
+            "salaire": null
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 3,
+            "revenu": 60200,
+            "autre_doc": false,
+            "situation": "M",
+            "annee_impots": 2025,
+            "domiciliation": 40
+          }
+        ],
+        "pack_id": "C0547",
+        "pay_pdf": false,
+        "has_iban": false,
+        "identity": [
+          {
+            "id": 3472,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "HD",
+            "civilite": "Homme",
+            "type_doc": "Passeport",
+            "autre_doc": false,
+            "birthdate": 1972,
+            "expiry_date": 2034,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T15:12:52.159708+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": null,
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  },
+  {
+    "id": 3665,
+    "created_at": "2026-02-02T15:11:31.456513+00:00",
+    "price": 300,
+    "statut": "Actif",
+    "pack_id": "C0546",
+    "commentaire": "cdi jdd",
+    "customers": [
+      {
+        "id": 3504,
+        "pay": [
+          {
+            "mois": "11",
+            "annee": 2025,
+            "salaire": 7280
+          },
+          {
+            "mois": "10",
+            "annee": 2025,
+            "salaire": 7400
+          },
+          {
+            "mois": "12",
+            "annee": 2025,
+            "salaire": 7434
+          }
+        ],
+        "tax": [
+          {
+            "pdf": false,
+            "parts": 2,
+            "revenu": 72400,
+            "autre_doc": false,
+            "situation": "D",
+            "annee_impots": 2025,
+            "domiciliation": 91
+          }
+        ],
+        "pack_id": "C0546",
+        "pay_pdf": false,
+        "has_iban": true,
+        "identity": [
+          {
+            "id": 3471,
+            "pdf": true,
+            "race": null,
+            "country": "France",
+            "qualite": "HD",
+            "civilite": "Homme",
+            "type_doc": "CNI FR (Ancienne)",
+            "autre_doc": false,
+            "birthdate": 1974,
+            "expiry_date": 2023,
+            "noiretblanc": false,
+            "4_bords_visibles": true
+          }
+        ],
+        "anciennete": null,
+        "created_at": "2026-02-02T15:11:31.456513+00:00",
+        "created_by": "Docu Marchand",
+        "qrcode_fdp": false,
+        "code_banque": "30002",
+        "nom_entreprise": "",
+        "contrat_travail": null
+      }
+    ]
+  }
+]

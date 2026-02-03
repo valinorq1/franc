@@ -1,0 +1,319 @@
+{% extends "base.html" %}
+
+{% block title %}{% if mode == 'create' %}Nouvelle Carte{% else %}Éditer Carte{% endif %} - Admin{% endblock %}
+
+{% block content %}
+<div class="container" style="max-width: 1200px;">
+    <!-- Header -->
+    <div style="margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+            <a href="/admin" style="color: var(--gray); text-decoration: none; font-size: 1.25rem;">←</a>
+            <h1 style="margin: 0;">{% if mode == 'create' %}Nouvelle Carte{% else %}Éditer Carte{% endif %}</h1>
+        </div>
+        <p class="text-gray text-sm">{% if mode == 'create' %}Créer une nouvelle carte client{% else %}Modifier les informations de la carte{% endif %}</p>
+    </div>
+
+    <form method="POST" action="{% if mode == 'create' %}/admin/create{% else %}/admin/edit/{{ card.id }}{% endif %}">
+        <!-- Basic Information -->
+        <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations de base</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
+                <div>
+                    <label>Pack ID *</label>
+                    <input type="text" name="pack_id" value="{{ card.pack_id if card else '' }}" required>
+                </div>
+                <div>
+                    <label>Statut *</label>
+                    <select name="status" required>
+                        <option value="Disponible" {% if card and card.status == 'Disponible' %}selected{% endif %}>Disponible</option>
+                        <option value="Actif" {% if card and card.status == 'Actif' %}selected{% endif %}>Actif</option>
+                        <option value="Vendu" {% if card and card.status == 'Vendu' %}selected{% endif %}>Vendu</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Prix (€) *</label>
+                    <input type="number" step="0.01" name="price" value="{{ card.price if card else '' }}" required>
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <label>Commentaire</label>
+                <textarea name="comment" rows="3" style="width: 100%; padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 0.375rem; font-size: 0.875rem; font-family: inherit;">{{ card.comment if card else '' }}</textarea>
+            </div>
+        </div>
+
+        <!-- Personal Details (Identity) -->
+        <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Identité</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div>
+                    <label>Civilité</label>
+                    <select name="civility">
+                        <option value="">Choisir...</option>
+                        <option value="Homme" {% if card and card.civility == 'Homme' %}selected{% endif %}>Homme</option>
+                        <option value="Femme" {% if card and card.civility == 'Femme' %}selected{% endif %}>Femme</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Type de document</label>
+                    <input type="text" name="document_type" value="{{ card.document_type if card else '' }}" placeholder="CNI FR (Nouvelle), Passeport, etc.">
+                </div>
+                <div>
+                    <label>Année de naissance</label>
+                    <input type="number" name="birth_year" value="{{ card.birth_year if card else '' }}" placeholder="1990">
+                </div>
+                <div>
+                    <label>Année d'expiration</label>
+                    <input type="number" name="expiry_year" value="{{ card.expiry_year if card else '' }}" placeholder="2030">
+                </div>
+                <div>
+                    <label>Pays</label>
+                    <input type="text" name="country" value="{{ card.country if card else '' }}" placeholder="France">
+                </div>
+                <div>
+                    <label>Qualité</label>
+                    <select name="quality">
+                        <option value="">Choisir...</option>
+                        <option value="HD" {% if card and card.quality == 'HD' %}selected{% endif %}>HD</option>
+                        <option value="Moyenne" {% if card and card.quality == 'Moyenne' %}selected{% endif %}>Moyenne</option>
+                        <option value="Basse" {% if card and card.quality == 'Basse' %}selected{% endif %}>Basse</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Type</label>
+                    <input type="text" name="document_race" value="{{ card.document_race if card else '' }}" placeholder="Type">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="black_and_white" value="true" {% if card and card.black_and_white %}checked{% endif %}>
+                    <span class="text-sm">Noir et Blanc</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="scan" value="true" {% if card and card.scan %}checked{% endif %}>
+                    <span class="text-sm">SCAN (décocher si c'est une photo)</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="borders_visible" value="true" {% if card and card.borders_visible %}checked{% endif %}>
+                    <span class="text-sm">4 bords visibles</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="additional_document" value="true" {% if card and card.additional_document %}checked{% endif %}>
+                    <span class="text-sm">Document supplémentaire</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Tax Information -->
+        <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations fiscales</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div>
+                    <label>Année fiscale</label>
+                    <input type="number" name="tax_year" value="{{ card.tax_info.year if card and card.tax_info else '' }}" placeholder="2025">
+                </div>
+                <div>
+                    <label>Revenu</label>
+                    <input type="number" step="0.01" name="tax_income" value="{{ card.tax_info.income if card and card.tax_info else '' }}" placeholder="50000">
+                </div>
+                <div>
+                    <label>Parts</label>
+                    <input type="number" step="0.1" name="tax_parts" value="{{ card.tax_info.parts if card and card.tax_info else '' }}" placeholder="1.5">
+                </div>
+                <div>
+                    <label>Domiciliation</label>
+                    <input type="number" name="tax_domicile" value="{{ card.tax_info.domicile if card and card.tax_info else '' }}" placeholder="75">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="tax_pdf" value="true" {% if card and card.tax_info and card.tax_info.pdf %}checked{% endif %}>
+                    <span class="text-sm">Document fiscal en PDF</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Pay Records -->
+        <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--dark);">Bulletin de paie</h2>
+                <button type="button" onclick="addPayRecord()" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
+                    + Ajouter un mois
+                </button>
+            </div>
+            
+            <div id="payRecordsContainer">
+                <!-- Pay records will be added here dynamically -->
+            </div>
+            
+            <!-- Hidden field to store JSON -->
+            <input type="hidden" name="pay_records_json" id="payRecordsJson">
+            
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="pay_pdf" value="true" {% if card and card.pay_pdf %}checked{% endif %}>
+                    <span class="text-sm">Bulletin de paie en PDF</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="qr_code" value="true" {% if card and card.qr_code %}checked{% endif %}>
+                    <span class="text-sm">QR Code présent</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Additional Information -->
+        <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations complémentaires</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div>
+                    <label>Code banque</label>
+                    <input type="text" name="bank_code" value="{{ card.bank_code if card else '' }}" placeholder="10278">
+                </div>
+                <div>
+                    <label>Nom de la banque</label>
+                    <input type="text" name="bank_name" value="{{ card.bank_name if card else '' }}" placeholder="Caisse d'épargne">
+                </div>
+                <div>
+                    <label>Ancienneté</label>
+                    <input type="text" name="seniority" value="{{ card.seniority if card else '' }}" placeholder="5 ans">
+                </div>
+                <div>
+                    <label>Nom entreprise</label>
+                    <input type="text" name="company_name" value="{{ card.company_name if card else '' }}">
+                </div>
+                <div>
+                    <label>Contrat de travail</label>
+                    <input type="text" name="work_contract" value="{{ card.work_contract if card else '' }}" placeholder="CDI, CDD, etc.">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem;">
+                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                    <input type="checkbox" name="has_iban" value="true" {% if card and card.has_iban %}checked{% endif %}>
+                    <span class="text-sm">IBAN disponible</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Form Actions -->
+        <div style="display: flex; gap: 1rem; justify-content: flex-end; margin-bottom: 2rem;">
+            <a href="/admin" class="btn btn-secondary" style="text-decoration: none;">Annuler</a>
+            <button type="submit" class="btn btn-primary">
+                {% if mode == 'create' %}Créer la carte{% else %}Enregistrer les modifications{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+let payRecordCounter = 0;
+
+// Add a new pay record row
+function addPayRecord(year = '', month = '', amount = '') {
+    const container = document.getElementById('payRecordsContainer');
+    const id = payRecordCounter++;
+    
+    const months = [
+        { value: '01', label: 'Janvier' },
+        { value: '02', label: 'Février' },
+        { value: '03', label: 'Mars' },
+        { value: '04', label: 'Avril' },
+        { value: '05', label: 'Mai' },
+        { value: '06', label: 'Juin' },
+        { value: '07', label: 'Juillet' },
+        { value: '08', label: 'Août' },
+        { value: '09', label: 'Septembre' },
+        { value: '10', label: 'Octobre' },
+        { value: '11', label: 'Novembre' },
+        { value: '12', label: 'Décembre' }
+    ];
+    
+    const monthOptions = months.map(m => 
+        `<option value="${m.value}" ${month == m.value ? 'selected' : ''}>${m.label}</option>`
+    ).join('');
+    
+    const row = document.createElement('div');
+    row.className = 'pay-record-row';
+    row.id = `payRecord_${id}`;
+    row.style.cssText = 'display: grid; grid-template-columns: 150px 200px 1fr auto; gap: 1rem; margin-bottom: 1rem; align-items: end; padding: 1rem; background: var(--background); border-radius: 0.5rem;';
+    
+    row.innerHTML = `
+        <div>
+            <label style="font-size: 0.8125rem;">Année</label>
+            <input type="number" class="pay-year" value="${year}" placeholder="2025" style="width: 100%;">
+        </div>
+        <div>
+            <label style="font-size: 0.8125rem;">Mois</label>
+            <select class="pay-month" style="width: 100%;">
+                <option value="">Choisir...</option>
+                ${monthOptions}
+            </select>
+        </div>
+        <div>
+            <label style="font-size: 0.8125rem;">Montant (€)</label>
+            <input type="number" step="0.01" class="pay-amount" value="${amount}" placeholder="3500.00" style="width: 100%;">
+        </div>
+        <div>
+            <button type="button" onclick="removePayRecord(${id})" class="btn" style="padding: 0.5rem 0.75rem; background: var(--danger); color: white; font-size: 0.875rem;">
+                ✕
+            </button>
+        </div>
+    `;
+    
+    container.appendChild(row);
+}
+
+// Remove a pay record row
+function removePayRecord(id) {
+    const row = document.getElementById(`payRecord_${id}`);
+    if (row) {
+        row.remove();
+    }
+}
+
+// Collect all pay records and convert to JSON before form submission
+function collectPayRecords() {
+    const records = [];
+    document.querySelectorAll('.pay-record-row').forEach(row => {
+        const year = row.querySelector('.pay-year').value;
+        const month = row.querySelector('.pay-month').value;
+        const amount = row.querySelector('.pay-amount').value;
+        
+        if (year && month && amount) {
+            records.push({
+                year: parseInt(year),
+                month: month,
+                amount: parseFloat(amount)
+            });
+        }
+    });
+    
+    document.getElementById('payRecordsJson').value = JSON.stringify(records);
+}
+
+// Initialize with existing records
+document.addEventListener('DOMContentLoaded', function() {
+    {% if card and card.pay_records %}
+    const existingRecords = {{ card.pay_records|tojson|safe }};
+    existingRecords.forEach(record => {
+        addPayRecord(record.year || '', record.month || '', record.amount || '');
+    });
+    {% else %}
+    // Add one empty row by default
+    addPayRecord();
+    {% endif %}
+    
+    // Attach form submission handler
+    document.querySelector('form').addEventListener('submit', function(e) {
+        collectPayRecords();
+    });
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,393 @@
+{% extends "base.html" %}
+
+{% block title %}Cards - French Data{% endblock %}
+
+{% block content %}
+<div class="container">
+    <!-- Header -->
+    <div style="margin-bottom: 2rem;">
+        <h1>Gestion des Cartes</h1>
+        <p class="text-gray text-sm">Base de données des clients et packs</p>
+    </div>
+
+    <!-- Filters -->
+    <div class="filter-container">
+        <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr; gap: 1rem; align-items: end;">
+            <!-- Search by Pack ID -->
+            <div>
+                <label>Pack ID</label>
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    placeholder="Rechercher..." 
+                    onkeyup="filterCards()"
+                >
+            </div>
+            
+            <!-- Status Filter -->
+            <div>
+                <label>Statut</label>
+                <select id="statusFilter" onchange="filterCards()">
+                    <option value="">Tous</option>
+                    <option value="Disponible">Disponible</option>
+                    <option value="Actif">Actif</option>
+                </select>
+            </div>
+            
+            <!-- Min Price -->
+            <div>
+                <label>Prix min</label>
+                <input
+                    type="number"
+                    id="minPriceInput"
+                    placeholder="0"
+                    min="0"
+                    oninput="filterCards()"
+                >
+            </div>
+            
+            <!-- Max Price -->
+            <div>
+                <label>Prix max</label>
+                <input
+                    type="number"
+                    id="maxPriceInput"
+                    placeholder="1000"
+                    min="0"
+                    oninput="filterCards()"
+                >
+            </div>
+            
+            <!-- Min Salary Filter -->
+            <div>
+                <label>Salaire min</label>
+                <input 
+                    type="number" 
+                    id="minSalaryInput" 
+                    placeholder="0" 
+                    min="0"
+                    oninput="filterCards()"
+                >
+            </div>
+            
+            <!-- Reset Button -->
+            <div>
+                <label style="visibility: hidden;">_</label>
+                <button onclick="resetFilters()" class="btn btn-secondary" style="width: 100%;">
+                    Réinitialiser
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Results Count -->
+    <div class="results-count">
+        <span id="resultsCount">{{ cards|length }} résultat(s)</span>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 50px;"></th>
+                    <th>Pack</th>
+                    <th>Statut</th>
+                    <th>Prix</th>
+                    <th>Salaires</th>
+                </tr>
+            </thead>
+            <tbody id="cardsTable">
+                {% for card in cards %}
+                {% set max_salary = 0 %}
+                {% if card.pay_records %}
+                    {% for pay in card.pay_records %}
+                        {% set max_salary = [max_salary, pay.amount or 0] | max %}
+                    {% endfor %}
+                {% endif %}
+                
+                <!-- Main Row -->
+                <tr class="card-row" 
+                    data-pack-id="{{ card.pack_id }}" 
+                    data-status="{{ card.status }}"
+                    data-price="{{ card.price }}"
+                    data-max-salary="{{ max_salary }}"
+                    style="cursor: pointer;"
+                    onclick="toggleCardDetails(this)"
+                >
+                    <td style="text-align: center;">
+                        <span class="expand-icon">▶</span>
+                    </td>
+                    <td class="font-semibold" style="color: var(--primary);">
+                        {{ card.pack_id }}
+                    </td>
+                    <td>
+                        <span class="badge {% if card.status == 'Disponible' %}badge-success{% elif card.status == 'Actif' %}badge-info{% else %}badge-secondary{% endif %}">
+                            {{ card.status }}
+                        </span>
+                    </td>
+                    <td class="price-display">{{ card.price|format_price }}</td>
+                    <td>
+                        {% if card.pay_records %}
+                            {% set valid_pays = card.pay_records|selectattr('month')|selectattr('amount')|list %}
+                            {% if valid_pays %}
+                                {% for pay in valid_pays|sort(attribute='month') %}
+                                <div class="text-sm">{{ pay.month|format_month }} {{ pay.year }}: {{ pay.amount|format_price }}</div>
+                                {% endfor %}
+                            {% else %}
+                                <span class="text-gray">-</span>
+                            {% endif %}
+                        {% else %}
+                            <span class="text-gray">-</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                
+                <!-- Expandable Details Row -->
+                <tr class="card-details-row" style="display: none;">
+                    <td colspan="5" style="padding: 0;">
+                        <div class="details-content" style="background: #f1f3f5;">
+                            <!-- Comment Section (full width if exists) -->
+                            {% if card.comment %}
+                            <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);">
+                                <h4 style="font-size: 1rem; font-weight: 600; color: var(--dark); margin-bottom: 0.5rem;">Commentaire</h4>
+                                <p style="color: var(--gray-dark); font-size: 0.875rem; line-height: 1.5;">{{ card.comment }}</p>
+                            </div>
+                            {% endif %}
+
+                            <div style="padding: 1.5rem;">
+                                <div class="grid-2">
+                                    <!-- Left Column: Identity -->
+                                    <div>
+                                        <div class="details-section">
+                                            <h4>Identité</h4>
+                                            <div class="info-grid">
+                                                <div class="info-item">
+                                                    <span class="info-label">Type de document</span>
+                                                    <span class="info-value">{{ card.document_type if card.document_type else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Qualité</span>
+                                                    <span class="info-value">{{ card.quality if card.quality else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Noir et Blanc</span>
+                                                    <span class="info-value">{{ 'Oui' if card.black_and_white else 'Non' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">SCAN</span>
+                                                    {% if card.scan %}
+                                                    <span class="badge badge-primary text-xs">Oui</span>
+                                                    {% else %}
+                                                    <span class="info-value">Non</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Année de naissance</span>
+                                                    <span class="info-value">{{ card.birth_year if card.birth_year else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Année d'expiration</span>
+                                                    <span class="info-value">{{ card.expiry_year if card.expiry_year else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Type</span>
+                                                    <span class="info-value">{{ card.document_race if card.document_race else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Pays</span>
+                                                    <span class="info-value">{{ card.country if card.country else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">4 bords visibles</span>
+                                                    {% if card.borders_visible %}
+                                                    <span class="badge badge-primary text-xs">Oui</span>
+                                                    {% else %}
+                                                    <span class="info-value">Non</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Civilité</span>
+                                                    <span class="info-value">{{ card.civility if card.civility else 'N/A' }}</span>
+                                                </div>
+                                                <div class="info-item">
+                                                    <span class="info-label">Document supplémentaire</span>
+                                                    <span class="info-value">{{ 'Oui' if card.additional_document else 'Non' }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Right Column: Tax & Pay -->
+                                    <div>
+                                        <!-- Tax Info -->
+                                        {% if card.tax_info %}
+                                        <div class="details-section mb-2">
+                                            <h4>Informations fiscales</h4>
+                                            <table class="details-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Année</th>
+                                                        <th>Revenu</th>
+                                                        <th>Parts</th>
+                                                        <th>Domiciliation</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>{{ card.tax_info.year if card.tax_info.year else '-' }}</td>
+                                                        <td class="font-medium">{{ card.tax_info.income|format_price if card.tax_info.income else '-' }}</td>
+                                                        <td>{{ card.tax_info.parts if card.tax_info.parts is not none else '-' }}</td>
+                                                        <td>{{ card.tax_info.domicile if card.tax_info.domicile else '-' }}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                            <div style="margin-top: 0.75rem;">
+                                                <span style="color: var(--gray); font-size: 0.875rem;">PDF :</span>
+                                                {% if card.tax_info.pdf %}
+                                                <span class="badge badge-primary text-xs">Oui</span>
+                                                {% else %}
+                                                <span style="font-weight: 500; font-size: 0.875rem;">Non</span>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                        
+                                        <!-- Pay Records -->
+                                        {% if card.pay_records %}
+                                        <div class="details-section">
+                                            <h4>Bulletin de paie</h4>
+                                            <table class="details-table">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Année</th>
+                                                        <th>Mois</th>
+                                                        <th>Montant</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    {% set valid_pays = card.pay_records|selectattr('month')|selectattr('amount')|list %}
+                                                    {% for pay in valid_pays|sort(attribute='month') %}
+                                                    <tr>
+                                                        <td>{{ pay.year if pay.year else 'N/A' }}</td>
+                                                        <td>{{ pay.month|format_month }}</td>
+                                                        <td class="font-medium">{{ pay.amount|format_price }}</td>
+                                                    </tr>
+                                                    {% endfor %}
+                                                </tbody>
+                                            </table>
+                                            <div style="margin-top: 0.75rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; font-size: 0.875rem;">
+                                                <div>
+                                                    <span style="color: var(--gray);">QR Code :</span>
+                                                    {% if card.qr_code %}
+                                                    <span class="badge badge-primary text-xs">Présent</span>
+                                                    {% else %}
+                                                    <span style="font-weight: 500;">Absent</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    <span style="color: var(--gray);">PDF :</span>
+                                                    {% if card.pay_pdf %}
+                                                    <span class="badge badge-primary text-xs">Oui</span>
+                                                    {% else %}
+                                                    <span style="font-weight: 500;">Non</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    <span style="color: var(--gray);">Banque :</span>
+                                                    {% if card.bank_name %}
+                                                    <span class="badge badge-info text-xs">{{ card.bank_name }}</span>
+                                                    {% elif card.bank_code %}
+                                                    <span class="badge badge-info text-xs">{{ card.bank_code }}</span>
+                                                    {% else %}
+                                                    <span style="font-weight: 500;">N/A</span>
+                                                    {% endif %}
+                                                </div>
+                                                <div>
+                                                    <span style="color: var(--gray);">Ancienneté :</span>
+                                                    <span style="font-weight: 500;">{{ card.seniority or 'N/A' }}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+// Toggle card details
+function toggleCardDetails(row) {
+    const detailsRow = row.nextElementSibling;
+    const expandIcon = row.querySelector('.expand-icon');
+    const isExpanded = row.classList.contains('expanded');
+    
+    if (isExpanded) {
+        row.classList.remove('expanded');
+        detailsRow.style.display = 'none';
+        expandIcon.style.transform = 'rotate(0deg)';
+    } else {
+        row.classList.add('expanded');
+        detailsRow.style.display = 'table-row';
+        expandIcon.style.transform = 'rotate(90deg)';
+    }
+}
+
+// Filter cards
+function filterCards() {
+    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+    const statusFilter = document.getElementById('statusFilter').value;
+    const minPrice = parseFloat(document.getElementById('minPriceInput').value) || 0;
+    const maxPrice = parseFloat(document.getElementById('maxPriceInput').value) || Infinity;
+    const minSalary = parseFloat(document.getElementById('minSalaryInput').value) || 0;
+    
+    const rows = document.querySelectorAll('.card-row');
+    let visibleCount = 0;
+    
+    rows.forEach(row => {
+        const packId = row.dataset.packId.toLowerCase();
+        const status = row.dataset.status;
+        const price = parseFloat(row.dataset.price) || 0;
+        const maxSalaryInRow = parseFloat(row.dataset.maxSalary) || 0;
+        
+        const matches = 
+            (!searchTerm || packId.includes(searchTerm)) &&
+            (!statusFilter || status === statusFilter) &&
+            (price >= minPrice && price <= maxPrice) &&
+            (maxSalaryInRow >= minSalary);
+        
+        const detailsRow = row.nextElementSibling;
+        
+        if (matches) {
+            row.style.display = '';
+            if (row.classList.contains('expanded')) {
+                detailsRow.style.display = 'table-row';
+            }
+            visibleCount++;
+        } else {
+            row.style.display = 'none';
+            detailsRow.style.display = 'none';
+        }
+    });
+    
+    document.getElementById('resultsCount').textContent = `${visibleCount} résultat(s)`;
+}
+
+// Reset filters
+function resetFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('minPriceInput').value = '';
+    document.getElementById('maxPriceInput').value = '';
+    document.getElementById('minSalaryInput').value = '';
+    filterCards();
+}
+</script>
+{% endblock %}

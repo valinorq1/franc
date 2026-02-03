@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}{{ card.pack_id }} - French Data{% endblock %}
+
+{% block content %}
+<div style="max-width: 1400px; margin: 0 auto; padding: 2rem;">
+    <!-- Header -->
+    <div style="margin-bottom: 2rem;">
+        <a href="/cards" style="color: var(--primary); text-decoration: none; font-weight: 500;">← Back to Cards</a>
+        <h1 style="font-size: 2rem; font-weight: 600; color: var(--dark); margin-top: 1rem;">
+            Card: {{ card.pack_id }}
+        </h1>
+    </div>
+
+    <!-- Pack Info -->
+    <div style="background: white; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem;">Pack Information</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Pack ID</div>
+                <div style="font-weight: 600;">{{ card.pack_id }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Status</div>
+                <div><span class="badge {% if card.status == 'Actif' or card.status == 'Disponible' %}badge-success{% else %}badge-warning{% endif %}">{{ card.status }}</span></div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Price</div>
+                <div style="font-weight: 600;">{{ card.price|format_price }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Created</div>
+                <div>{{ card.created_at.strftime('%d.%m.%Y %H:%M') if card.created_at else '-' }}</div>
+            </div>
+        </div>
+        {% if card.comment %}
+        <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--border);">
+            <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Comment</div>
+            <div>{{ card.comment }}</div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Identity -->
+    <div style="background: white; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem;">Identité</h2>
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Type de document</div>
+                <div style="font-weight: 500;">{{ card.document_type or '-' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Qualité</div>
+                <div style="font-weight: 500;">{{ card.quality or '-' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Noir et Blanc</div>
+                <div><span class="badge {% if card.black_and_white %}badge-primary{% else %}badge-secondary{% endif %}">{{ 'Oui' if card.black_and_white else 'Non' }}</span></div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">SCAN</div>
+                <div><span class="badge {% if card.scan %}badge-primary{% else %}badge-secondary{% endif %}">{{ 'Oui' if card.scan else 'Non' }}</span></div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Année de naissance</div>
+                <div style="font-weight: 500;">{{ card.birth_year or '-' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Année d'expiration</div>
+                <div style="font-weight: 500;">{{ card.expiry_year or 'N/A' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Type</div>
+                <div style="font-weight: 500;">{{ card.document_race or 'N/A' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Pays</div>
+                <div style="font-weight: 500;">{{ card.country or '-' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">4 bords visibles</div>
+                <div><span class="badge {% if card.borders_visible %}badge-primary{% else %}badge-secondary{% endif %}">{{ 'Oui' if card.borders_visible else 'Non' }}</span></div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Civilité</div>
+                <div style="font-weight: 500;">{{ card.civility or '-' }}</div>
+            </div>
+            <div>
+                <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.25rem;">Document supplémentaire</div>
+                <div><span class="badge badge-secondary">{{ 'Oui' if card.additional_document else 'Non' }}</span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tax Info -->
+    <div style="background: white; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem;">Informations fiscales</h2>
+        {% if card.tax_info %}
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Année</th>
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Revenu</th>
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Parts</th>
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Domiciliation</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="padding: 0.75rem;">{{ card.tax_info.year or '-' }}</td>
+                    <td style="padding: 0.75rem; font-weight: 500;">{{ card.tax_info.income|format_price }}</td>
+                    <td style="padding: 0.75rem;">{{ card.tax_info.parts or '-' }}</td>
+                    <td style="padding: 0.75rem;">{{ card.tax_info.domicile or '-' }}</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top: 0.75rem;">
+            <span class="badge badge-secondary">PDF: {{ 'Oui' if card.tax_info.pdf else 'Non' }}</span>
+        </div>
+        {% else %}
+        <p style="color: var(--gray);">Pas de données</p>
+        {% endif %}
+    </div>
+
+    <!-- Pay Records -->
+    <div style="background: white; border-radius: 0.5rem; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <h2 style="font-size: 1.25rem; font-weight: 600; color: var(--dark); margin-bottom: 1rem;">Bulletin de paie</h2>
+        {% if card.pay_records %}
+        <table style="width: 100%; border-collapse: collapse; margin-bottom: 1rem;">
+            <thead>
+                <tr style="border-bottom: 1px solid var(--border);">
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Année</th>
+                    <th style="text-align: left; padding: 0.75rem; font-weight: 500; color: var(--gray);">Mois</th>
+                    <th style="text-align: right; padding: 0.75rem; font-weight: 500; color: var(--gray);">Montant</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for pay in card.salary_summary %}
+                <tr>
+                    <td style="padding: 0.75rem;">{{ pay.year or '-' }}</td>
+                    <td style="padding: 0.75rem;">{{ pay.month|format_month }}</td>
+                    <td style="padding: 0.75rem; text-align: right; font-weight: 500;">{{ pay.amount|format_price }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <span class="badge badge-secondary">QR Code: {{ 'Présent' if card.qr_code else 'Absent' }}</span>
+            <span class="badge badge-secondary">PDF: {{ 'Oui' if card.pay_pdf else 'Non' }}</span>
+            {% if card.bank_code %}
+            <span class="badge badge-secondary">Banque: {{ card.bank_code }}</span>
+            {% endif %}
+            <span class="badge badge-secondary">Ancienneté: {{ card.seniority or 'N/A' }}</span>
+        </div>
+        {% else %}
+        <p style="color: var(--gray);">Pas de données</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
