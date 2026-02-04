@@ -1,9 +1,9 @@
-/* Professional Theme Enhancements */
+/* Dark Theme Enhancements */
 
 /* Filter container */
 .filter-container {
-    background: #e9ecef;
-    border: 1px solid #dee2e6;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
     border-radius: 0.5rem;
     padding: 1.5rem;
     box-shadow: var(--shadow-sm);
@@ -12,7 +12,7 @@
 
 /* Table container */
 .table-container {
-    background: white;
+    background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     overflow: hidden;
@@ -25,23 +25,23 @@ table tbody tr {
 }
 
 table tbody tr:hover {
-    background: var(--background);
+    background: var(--bg-tertiary);
 }
 
 table tbody tr.expanded {
-    background: var(--background);
+    background: var(--bg-tertiary);
 }
 
 /* Expand icon */
 .expand-icon {
-    color: var(--gray);
+    color: var(--text-tertiary);
     font-size: 0.875rem;
     transition: transform 0.2s;
 }
 
 /* Details section */
 .details-section {
-    background: white;
+    background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     padding: 1.25rem;
@@ -51,7 +51,7 @@ table tbody tr.expanded {
 .details-section h4 {
     font-size: 1rem;
     font-weight: 600;
-    color: var(--dark);
+    color: var(--text-primary);
     margin-bottom: 1rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border);
@@ -65,7 +65,7 @@ table tbody tr.expanded {
 }
 
 .details-table thead tr {
-    background: var(--background);
+    background: var(--bg-tertiary);
     border-bottom: 1px solid var(--border);
 }
 
@@ -73,7 +73,7 @@ table tbody tr.expanded {
     text-align: left;
     padding: 0.5rem;
     font-weight: 500;
-    color: var(--gray);
+    color: var(--text-secondary);
     font-size: 0.8125rem;
 }
 
@@ -88,12 +88,12 @@ table tbody tr.expanded {
 
 .details-table .font-medium {
     font-weight: 500;
-    color: var(--dark);
+    color: var(--text-primary);
 }
 
 /* Details row */
 .card-details-row td {
-    background: #f1f3f5;
+    background: var(--bg-primary);
     border-top: 1px solid var(--border);
 }
 
@@ -103,14 +103,14 @@ table tbody tr.expanded {
 
 /* Results count */
 .results-count {
-    color: var(--gray);
+    color: var(--text-tertiary);
     font-size: 0.875rem;
     padding: 0.5rem 0;
 }
 
 /* Price display */
 .price-display {
-    color: var(--dark);
+    color: var(--text-primary);
     font-weight: 600;
 }
 
@@ -140,24 +140,24 @@ table tbody tr.expanded {
     flex-direction: column;
     min-width: 0;
     padding: 0.5rem;
-    background: var(--background);
+    background: var(--bg-tertiary);
     border-radius: 0.25rem;
     transition: background 0.15s;
 }
 
 .info-item:hover {
-    background: #f0f1f2;
+    background: var(--border-light);
 }
 
 .info-label {
-    color: var(--gray);
+    color: var(--text-tertiary);
     font-size: 0.75rem;
     margin-bottom: 0.375rem;
     font-weight: 500;
 }
 
 .info-value {
-    color: var(--dark);
+    color: var(--text-primary);
     font-weight: 500;
 }
 
@@ -174,16 +174,16 @@ table tbody tr.expanded {
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--background);
+    background: var(--bg-secondary);
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--border);
+    background: var(--bg-tertiary);
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--gray-light);
+    background: var(--border-light);
 }
 
 /* Utility classes */
@@ -204,11 +204,11 @@ table tbody tr.expanded {
 }
 
 .text-gray {
-    color: var(--gray);
+    color: var(--text-tertiary);
 }
 
 .text-dark {
-    color: var(--dark);
+    color: var(--text-primary);
 }
 
 .mb-1 {
@@ -233,7 +233,7 @@ table tbody tr.expanded {
     left: 0.75rem;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--gray);
+    color: var(--text-tertiary);
     font-size: 0.875rem;
 }
 
@@ -247,12 +247,12 @@ table tbody tr.expanded {
 }
 
 .pay-record-row:hover {
-    background: #f5f5f5 !important;
+    background: var(--bg-tertiary) !important;
 }
 
 /* Form sections */
 .form-section {
-    background: white;
+    background: var(--bg-secondary);
     border: 1px solid var(--border);
     border-radius: 0.5rem;
     padding: 2rem;
@@ -344,7 +344,7 @@ table tbody tr.expanded {
         margin-bottom: 1rem;
         border: 1px solid var(--border);
         border-radius: 0.5rem;
-        background: white;
+        background: var(--bg-secondary);
         padding: 1rem;
     }
     
@@ -360,7 +360,7 @@ table tbody tr.expanded {
         font-weight: 600;
         display: inline-block;
         width: 100px;
-        color: var(--gray);
+        color: var(--text-tertiary);
     }
     
     /* Card actions */

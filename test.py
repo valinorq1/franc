@@ -1,18 +1,6 @@
-import json
+import requests
 
 
-
-
-with open("example.json", 'r', encoding='utf-8') as f:
-    data = json.load(f)
-
-
-q = data[:100]
-
-
-with open("example_100.json", 'w', encoding='utf-8') as f:
-    json.dump(q, f, ensure_ascii=False, indent=4)
-
-
-
-
+r = requests.get("https://sixflagsqiddiyacity.com/en/explore/rides")
+with open("example.html", "w", encoding="utf-8") as f:
+    f.write(r.text)

@@ -7,7 +7,7 @@
     <!-- Header -->
     <div style="margin-bottom: 2rem;">
         <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
-            <a href="/admin" style="color: var(--gray); text-decoration: none; font-size: 1.25rem;">←</a>
+            <a href="/admin" style="color: var(--text-tertiary); text-decoration: none; font-size: 1.25rem;">←</a>
             <h1 style="margin: 0;">{% if mode == 'create' %}Nouvelle Carte{% else %}Éditer Carte{% endif %}</h1>
         </div>
         <p class="text-gray text-sm">{% if mode == 'create' %}Créer une nouvelle carte client{% else %}Modifier les informations de la carte{% endif %}</p>
@@ -16,7 +16,7 @@
     <form method="POST" action="{% if mode == 'create' %}/admin/create{% else %}/admin/edit/{{ card.id }}{% endif %}">
         <!-- Basic Information -->
         <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations de base</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Informations de base</h2>
             
             <div class="form-grid-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;">
                 <div>
@@ -45,7 +45,7 @@
 
         <!-- Personal Details (Identity) -->
         <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Identité</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Identité</h2>
             
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
                 <div>
@@ -109,7 +109,7 @@
 
         <!-- Tax Information -->
         <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations fiscales</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Informations fiscales</h2>
             
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
                 <div>
@@ -141,7 +141,7 @@
         <!-- Pay Records -->
         <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
-                <h2 style="font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--dark);">Bulletin de paie</h2>
+                <h2 style="font-size: 1.25rem; font-weight: 600; margin: 0; color: var(--text-primary);">Bulletin de paie</h2>
                 <button type="button" onclick="addPayRecord()" class="btn btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.875rem;">
                     + Ajouter un mois
                 </button>
@@ -168,7 +168,7 @@
 
         <!-- Additional Information -->
         <div class="card" style="padding: 2rem; margin-bottom: 1.5rem;">
-            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--dark);">Informations complémentaires</h2>
+            <h2 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 1.5rem; color: var(--text-primary);">Informations complémentaires</h2>
             
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
                 <div>

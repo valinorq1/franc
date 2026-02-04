@@ -18,17 +18,17 @@
     <!-- Stats -->
     <div class="stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
         <div class="card" style="padding: 1.5rem;">
-            <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Cartes</div>
+            <div style="color: var(--text-tertiary); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Cartes</div>
             <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ cards|length }}</div>
         </div>
         <div class="card" style="padding: 1.5rem;">
-            <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.5rem;">Disponibles</div>
+            <div style="color: var(--text-tertiary); font-size: 0.875rem; margin-bottom: 0.5rem;">Disponibles</div>
             <div style="font-size: 2rem; font-weight: 700; color: var(--success);">
                 {{ cards|selectattr('status', 'equalto', 'Disponible')|list|length }}
             </div>
         </div>
         <div class="card" style="padding: 1.5rem;">
-            <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.5rem;">Actifs</div>
+            <div style="color: var(--text-tertiary); font-size: 0.875rem; margin-bottom: 0.5rem;">Actifs</div>
             <div style="font-size: 2rem; font-weight: 700; color: var(--info);">
                 {{ cards|selectattr('status', 'equalto', 'Actif')|list|length }}
             </div>

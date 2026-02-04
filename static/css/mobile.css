@@ -147,7 +147,7 @@ html {
     
     /* Card item */
     .mobile-card {
-        background: white;
+        background: var(--bg-secondary);
         border: 1px solid var(--border);
         border-radius: 0.75rem;
         margin-bottom: 1rem;
@@ -163,12 +163,12 @@ html {
         justify-content: space-between;
         align-items: flex-start;
         gap: 1rem;
-        background: white;
+        background: var(--bg-secondary);
         transition: background 0.2s;
     }
     
     .mobile-card-header:active {
-        background: var(--background);
+        background: var(--bg-tertiary);
     }
     
     .mobile-card-info {
@@ -192,7 +192,7 @@ html {
     .mobile-card-price {
         font-size: 1rem;
         font-weight: 600;
-        color: var(--dark);
+        color: var(--text-primary);
     }
     
     .mobile-card-toggle {
@@ -210,7 +210,7 @@ html {
     .mobile-card-details {
         display: none;
         padding: 1rem;
-        background: #f8f9fa;
+        background: var(--bg-primary);
         border-top: 1px solid var(--border);
     }
     
@@ -220,7 +220,7 @@ html {
     
     /* Details sections */
     .mobile-detail-section {
-        background: white;
+        background: var(--bg-secondary);
         border-radius: 0.5rem;
         padding: 1rem;
         margin-bottom: 1rem;
@@ -234,7 +234,7 @@ html {
     .mobile-detail-section h4 {
         font-size: 0.875rem;
         font-weight: 600;
-        color: var(--dark);
+        color: var(--text-primary);
         margin-bottom: 0.75rem;
         padding-bottom: 0.5rem;
         border-bottom: 1px solid var(--border);
@@ -248,12 +248,12 @@ html {
     }
     
     .mobile-detail-label {
-        color: var(--gray);
+        color: var(--text-tertiary);
         font-weight: 500;
     }
     
     .mobile-detail-value {
-        color: var(--dark);
+        color: var(--text-primary);
         font-weight: 500;
         text-align: right;
     }
@@ -269,7 +269,7 @@ html {
         display: flex;
         justify-content: space-between;
         padding: 0.5rem;
-        background: var(--background);
+        background: var(--bg-tertiary);
         border-radius: 0.25rem;
         font-size: 0.875rem;
     }
@@ -280,7 +280,7 @@ html {
     }
     
     .admin-mobile-card {
-        background: white;
+        background: var(--bg-secondary);
         border: 1px solid var(--border);
         border-radius: 0.75rem;
         margin-bottom: 1rem;
@@ -314,19 +314,19 @@ html {
     .admin-mobile-card-price {
         font-size: 1rem;
         font-weight: 600;
-        color: var(--dark);
+        color: var(--text-primary);
     }
     
     .admin-mobile-card-country {
         font-size: 0.875rem;
-        color: var(--gray);
+        color: var(--text-tertiary);
     }
     
     .admin-mobile-card-actions {
         display: flex;
         gap: 0.5rem;
         padding: 1rem;
-        background: #f8f9fa;
+        background: var(--bg-primary);
         border-top: 1px solid var(--border);
     }
     
