@@ -261,16 +261,116 @@ table tbody tr.expanded {
 
 /* Responsive */
 @media (max-width: 768px) {
+    /* Container */
+    .container {
+        padding: 1rem;
+        max-width: 100%;
+    }
+    
+    /* Grids */
     .grid-2,
     .grid-4 {
         grid-template-columns: 1fr;
     }
     
-    .container {
+    /* Filter container */
+    .filter-container > div {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Tables - hide on mobile, show cards instead */
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    table {
+        min-width: 600px;
+    }
+    
+    /* Card details */
+    .details-content > div {
+        grid-template-columns: 1fr !important;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Pay record row */
+    .pay-record-row {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Admin stats */
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+    }
+    
+    /* Buttons */
+    .btn {
+        width: 100%;
+    }
+    
+    /* Form actions */
+    form > div:last-child {
+        flex-direction: column;
+    }
+    
+    /* Headers */
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    h2 {
+        font-size: 1.125rem;
+    }
+}
+
+/* Mobile - Card view instead of table */
+@media (max-width: 640px) {
+    /* Hide table on small screens */
+    .table-container table thead {
+        display: none;
+    }
+    
+    .table-container table,
+    .table-container tbody,
+    .table-container tr {
+        display: block;
+        width: 100%;
+    }
+    
+    .table-container tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--border);
+        border-radius: 0.5rem;
+        background: white;
         padding: 1rem;
     }
     
-    .pay-record-row {
-        grid-template-columns: 1fr !important;
+    .table-container td {
+        display: block;
+        text-align: left;
+        padding: 0.5rem 0;
+        border: none;
+    }
+    
+    .table-container td::before {
+        content: attr(data-label);
+        font-weight: 600;
+        display: inline-block;
+        width: 100px;
+        color: var(--gray);
+    }
+    
+    /* Card actions */
+    .table-container td:last-child > div {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    /* Pay records in details */
+    .details-table {
+        font-size: 0.75rem;
     }
 }

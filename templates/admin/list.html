@@ -16,7 +16,7 @@
     </div>
 
     <!-- Stats -->
-    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="stats-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
         <div class="card" style="padding: 1.5rem;">
             <div style="color: var(--gray); font-size: 0.875rem; margin-bottom: 0.5rem;">Total Cartes</div>
             <div style="font-size: 2rem; font-weight: 700; color: var(--primary);">{{ cards|length }}</div>
@@ -35,7 +35,39 @@
         </div>
     </div>
 
-    <!-- Table -->
+    <!-- Mobile Cards (visible only on mobile) -->
+    <div class="admin-mobile-cards">
+        {% for card in cards %}
+        <div class="admin-mobile-card">
+            <div class="admin-mobile-card-header">
+                <div class="admin-mobile-card-info">
+                    <div class="admin-mobile-card-pack">{{ card.pack_id }}</div>
+                    <div class="admin-mobile-card-meta">
+                        <span class="badge {% if card.status == 'Disponible' %}badge-success{% elif card.status == 'Actif' %}badge-info{% else %}badge-secondary{% endif %}">
+                            {{ card.status }}
+                        </span>
+                        <span class="admin-mobile-card-price">{{ "%.2f"|format(card.price) }} €</span>
+                    </div>
+                    {% if card.country %}
+                    <div class="admin-mobile-card-country">📍 {{ card.country }}</div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="admin-mobile-card-actions">
+                <a href="/admin/edit/{{ card.id }}" class="btn btn-primary" style="flex: 1; text-decoration: none;">
+                    Éditer
+                </a>
+                <form method="POST" action="/admin/delete/{{ card.id }}" style="flex: 1;" onsubmit="return confirm('Êtes-vous sûr?');">
+                    <button type="submit" class="btn" style="width: 100%; background: var(--danger); color: white;">
+                        Supprimer
+                    </button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Desktop Table -->
     <div class="table-container">
         <table>
             <thead>
@@ -52,17 +84,17 @@
             <tbody>
                 {% for card in cards %}
                 <tr>
-                    <td class="text-gray">#{{ card.id }}</td>
-                    <td class="font-semibold">{{ card.pack_id }}</td>
-                    <td>
+                    <td data-label="ID" class="text-gray">#{{ card.id }}</td>
+                    <td data-label="Pack ID" class="font-semibold">{{ card.pack_id }}</td>
+                    <td data-label="Statut">
                         <span class="badge {% if card.status == 'Disponible' %}badge-success{% elif card.status == 'Actif' %}badge-info{% else %}badge-secondary{% endif %}">
                             {{ card.status }}
                         </span>
                     </td>
-                    <td class="font-medium">{{ "%.2f"|format(card.price) }} €</td>
-                    <td class="text-sm">{{ card.country or 'N/A' }}</td>
-                    <td class="text-sm text-gray">{{ card.created_at.strftime('%d/%m/%Y') if card.created_at else 'N/A' }}</td>
-                    <td style="text-align: right;">
+                    <td data-label="Prix" class="font-medium">{{ "%.2f"|format(card.price) }} €</td>
+                    <td data-label="Pays" class="text-sm">{{ card.country or 'N/A' }}</td>
+                    <td data-label="Créé" class="text-sm text-gray">{{ card.created_at.strftime('%d/%m/%Y') if card.created_at else 'N/A' }}</td>
+                    <td data-label="Actions" style="text-align: right;">
                         <div style="display: flex; gap: 0.5rem; justify-content: flex-end;">
                             <a href="/admin/edit/{{ card.id }}" class="btn btn-secondary" style="padding: 0.375rem 0.75rem; font-size: 0.875rem; text-decoration: none;">
                                 Éditer

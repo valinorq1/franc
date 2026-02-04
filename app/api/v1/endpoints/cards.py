@@ -1,9 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Body
 from sqlalchemy.orm import Session
 from typing import List, Optional
 from app.database import get_db
 from app.crud import card as crud_card
 from app.schemas.card import CardCreate, CardUpdate, CardResponse
+from app.schemas.filters import CardFilters
 
 
 router = APIRouter()
@@ -98,3 +99,14 @@ def delete_card(card_id: int, db: Session = Depends(get_db)):
     if not success:
         raise HTTPException(status_code=404, detail="Card not found")
     return {"message": "Card deleted successfully"}
+
+
+@router.post("/filter", response_model=List[CardResponse])
+def filter_cards(
+    filters: CardFilters = Body(...),
+    db: Session = Depends(get_db)
+):
+    """Filter cards with advanced filters"""
+    filter_dict = filters.model_dump(exclude_unset=True)
+    cards = crud_card.filter_cards(db, filter_dict)
+    return cards

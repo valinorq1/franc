@@ -2,6 +2,10 @@
 
 {% block title %}Cards - French Data{% endblock %}
 
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='/css/advanced-filters.css') }}">
+{% endblock %}
+
 {% block content %}
 <div class="container">
     <!-- Header -->
@@ -10,7 +14,7 @@
         <p class="text-gray text-sm">Base de données des clients et packs</p>
     </div>
 
-    <!-- Filters -->
+    <!-- Basic Filters (Quick Search) -->
     <div class="filter-container">
         <div style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr; gap: 1rem; align-items: end;">
             <!-- Search by Pack ID -->
@@ -20,14 +24,14 @@
                     type="text" 
                     id="searchInput" 
                     placeholder="Rechercher..." 
-                    onkeyup="filterCards()"
+                    onkeyup="applyBasicFilters()"
                 >
             </div>
             
             <!-- Status Filter -->
             <div>
                 <label>Statut</label>
-                <select id="statusFilter" onchange="filterCards()">
+                <select id="statusFilter" onchange="applyBasicFilters()">
                     <option value="">Tous</option>
                     <option value="Disponible">Disponible</option>
                     <option value="Actif">Actif</option>
@@ -42,7 +46,7 @@
                     id="minPriceInput"
                     placeholder="0"
                     min="0"
-                    oninput="filterCards()"
+                    oninput="applyBasicFilters()"
                 >
             </div>
             
@@ -54,7 +58,7 @@
                     id="maxPriceInput"
                     placeholder="1000"
                     min="0"
-                    oninput="filterCards()"
+                    oninput="applyBasicFilters()"
                 >
             </div>
             
@@ -66,26 +70,340 @@
                     id="minSalaryInput" 
                     placeholder="0" 
                     min="0"
-                    oninput="filterCards()"
+                    oninput="applyBasicFilters()"
                 >
             </div>
             
             <!-- Reset Button -->
             <div>
                 <label style="visibility: hidden;">_</label>
-                <button onclick="resetFilters()" class="btn btn-secondary" style="width: 100%;">
+                <button onclick="resetBasicFilters()" class="btn btn-secondary" style="width: 100%;">
                     Réinitialiser
                 </button>
             </div>
         </div>
     </div>
+
+    <!-- Advanced Filters -->
+    <div class="advanced-filters-container">
+        <div class="advanced-filters-header" onclick="toggleAdvancedFilters()">
+            <h3>Recherche avancée</h3>
+            <span class="advanced-filters-toggle">▼</span>
+        </div>
+        
+        <div class="advanced-filters-content" id="advancedFiltersContent">
+            <div class="filters-grid">
+                <!-- Type de document -->
+                <div class="filter-group">
+                    <label>Type de document</label>
+                    <select id="filterDocumentType">
+                        <option value="">Type de document</option>
+                        {% for doc_type in document_types %}
+                        <option value="{{ doc_type }}">{{ doc_type }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Pays -->
+                <div class="filter-group">
+                    <label>Pays</label>
+                    <select id="filterCountry">
+                        <option value="">Pays</option>
+                        {% for country in countries %}
+                        <option value="{{ country }}">{{ country }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Civilité -->
+                <div class="filter-group">
+                    <label>Civilité</label>
+                    <select id="filterCivility">
+                        <option value="">Civilité</option>
+                        {% for civility in civilities %}
+                        <option value="{{ civility }}">{{ civility }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Statut -->
+                <div class="filter-group">
+                    <label>Statut</label>
+                    <select id="filterStatus">
+                        <option value="">Tous</option>
+                        <option value="Disponible">Disponible</option>
+                        <option value="Actif">Actif</option>
+                    </select>
+                </div>
+                
+                <!-- Année de naissance -->
+                <div class="filter-group">
+                    <label>Année de naissance</label>
+                    <div class="filter-range">
+                        <input type="number" id="filterBirthYearFrom" placeholder="De" min="1900" max="2100">
+                        <input type="number" id="filterBirthYearTo" placeholder="À" min="1900" max="2100">
+                    </div>
+                </div>
+                
+                <!-- Revenu imposable -->
+                <div class="filter-group">
+                    <label>Revenu imposable</label>
+                    <div class="filter-range">
+                        <input type="number" id="filterIncomeFrom" placeholder="De" min="0">
+                        <input type="number" id="filterIncomeTo" placeholder="À" min="0">
+                    </div>
+                </div>
+                
+                <!-- Nombre de parts fiscales -->
+                <div class="filter-group">
+                    <label>Nombre de parts fiscales</label>
+                    <input type="number" id="filterTaxParts" placeholder="Ex: 2" min="0" step="0.5">
+                </div>
+                
+                <!-- Domiciliation -->
+                <div class="filter-group">
+                    <label>Domiciliation</label>
+                    <select id="filterDomicile">
+                        <option value="">Sélectionnez le ou les domiciliations</option>
+                        {% for domicile in domiciles %}
+                        <option value="{{ domicile }}">{{ domicile }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Ancienneté du poste -->
+                <div class="filter-group">
+                    <label>Ancienneté du poste</label>
+                    <select id="filterSeniority">
+                        <option value="">Tout</option>
+                        {% for seniority in seniorities %}
+                        <option value="{{ seniority }}">{{ seniority }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <!-- Type de contrat -->
+                <div class="filter-group">
+                    <label>Type de contrat</label>
+                    <select id="filterContractType">
+                        <option value="">Type de contrat</option>
+                        {% for contract in contract_types %}
+                        <option value="{{ contract }}">{{ contract }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <!-- Checkboxes Section -->
+            <div class="filters-grid">
+                <!-- Type de personne -->
+                <div class="filter-group">
+                    <label>Type de personne</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTypeBlack" value="Black">
+                            <label for="filterTypeBlack">Black</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTypeMaghrebin" value="Maghrébin">
+                            <label for="filterTypeMaghrebin">Maghrébin</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Présence de RIB sur FDP -->
+                <div class="filter-group">
+                    <label>Présence de RIB sur FDP</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterHasRib" value="true">
+                            <label for="filterHasRib">Oui</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Présence de QRCode sur FDP -->
+                <div class="filter-group">
+                    <label>Présence de QRCode sur FDP</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterHasQrCode" value="true">
+                            <label for="filterHasQrCode">Oui</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Filtrer par document PDF ou non -->
+                <div class="filter-group">
+                    <label>Filtrer par document PDF ou non</label>
+                    <div class="filter-checkboxes">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterIdentityScan" value="true">
+                            <label for="filterIdentityScan">Document d'identité Scanné</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTaxPdf" value="true">
+                            <label for="filterTaxPdf">Document d'imposition en PDF</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterPayPdf" value="true">
+                            <label for="filterPayPdf">Bulletins de salaire en PDF</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action buttons -->
+            <div class="filters-actions">
+                <button type="button" class="btn-save" onclick="saveSearch()">
+                    Sauvegarder ma recherche
+                </button>
+                <button type="button" class="btn-reset" onclick="resetAdvancedFilters()">
+                    Réinitialiser
+                </button>
+                <button type="button" class="btn-search" onclick="applyAdvancedFilters()">
+                    Rechercher
+                </button>
+            </div>
+        </div>
+    </div>
     
-    <!-- Results Count -->
-    <div class="results-count">
-        <span id="resultsCount">{{ cards|length }} résultat(s)</span>
+
+    <!-- Mobile Cards (visible only on mobile) -->
+    <div class="mobile-cards">
+        {% for card in cards %}
+        {% set max_salary = 0 %}
+        {% if card.pay_records %}
+            {% for pay in card.pay_records %}
+                {% set max_salary = [max_salary, pay.amount or 0] | max %}
+            {% endfor %}
+        {% endif %}
+        
+        <div class="mobile-card" data-pack-id="{{ card.pack_id }}" data-status="{{ card.status }}" data-price="{{ card.price }}" data-max-salary="{{ max_salary }}">
+            <div class="mobile-card-header" onclick="toggleMobileCard(this)">
+                <div class="mobile-card-info">
+                    <div class="mobile-card-pack">{{ card.pack_id }}</div>
+                    <div class="mobile-card-meta">
+                        <span class="badge {% if card.status == 'Disponible' %}badge-success{% elif card.status == 'Actif' %}badge-info{% else %}badge-secondary{% endif %}">
+                            {{ card.status }}
+                        </span>
+                        <span class="mobile-card-price">{{ card.price|format_price }}</span>
+                    </div>
+                </div>
+                <div class="mobile-card-toggle">▶</div>
+            </div>
+            
+            <div class="mobile-card-details">
+                <!-- Comment -->
+                {% if card.comment %}
+                <div class="mobile-detail-section">
+                    <h4>Commentaire</h4>
+                    <p class="text-sm">{{ card.comment }}</p>
+                </div>
+                {% endif %}
+                
+                <!-- Salaries -->
+                {% if card.pay_records %}
+                {% set valid_pays = card.pay_records|selectattr('month')|selectattr('amount')|list %}
+                {% if valid_pays %}
+                <div class="mobile-detail-section">
+                    <h4>Salaires</h4>
+                    <div class="mobile-salaries">
+                        {% for pay in valid_pays|sort(attribute='month') %}
+                        <div class="mobile-salary-item">
+                            <span>{{ pay.month|format_month }} {{ pay.year }}</span>
+                            <span style="font-weight: 600;">{{ pay.amount|format_price }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+                {% endif %}
+                
+                <!-- Identity -->
+                <div class="mobile-detail-section">
+                    <h4>Identité</h4>
+                    {% if card.document_type %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Type de document</span>
+                        <span class="mobile-detail-value">{{ card.document_type }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.quality %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Qualité</span>
+                        <span class="mobile-detail-value">{{ card.quality }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.birth_year %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Année de naissance</span>
+                        <span class="mobile-detail-value">{{ card.birth_year }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.country %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Pays</span>
+                        <span class="mobile-detail-value">{{ card.country }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.civility %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Civilité</span>
+                        <span class="mobile-detail-value">{{ card.civility }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <!-- Tax Info -->
+                {% if card.tax_info %}
+                <div class="mobile-detail-section">
+                    <h4>Informations fiscales</h4>
+                    {% if card.tax_info.year %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Année</span>
+                        <span class="mobile-detail-value">{{ card.tax_info.year }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.tax_info.income %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Revenu</span>
+                        <span class="mobile-detail-value">{{ card.tax_info.income|format_price }}</span>
+                    </div>
+                    {% endif %}
+                    {% if card.tax_info.parts %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Parts</span>
+                        <span class="mobile-detail-value">{{ card.tax_info.parts }}</span>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endif %}
+                
+                <!-- Additional Info -->
+                <div class="mobile-detail-section">
+                    <h4>Autres informations</h4>
+                    {% if card.bank_name or card.bank_code %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">Banque</span>
+                        <span class="mobile-detail-value">{{ card.bank_name or card.bank_code }}</span>
+                    </div>
+                    {% endif %}
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">QR Code</span>
+                        <span class="mobile-detail-value">{{ 'Présent' if card.qr_code else 'Absent' }}</span>
+                    </div>
+                    <div class="mobile-detail-row">
+                        <span class="mobile-detail-label">PDF</span>
+                        <span class="mobile-detail-value">{{ 'Oui' if card.pay_pdf else 'Non' }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
     </div>
 
-    <!-- Table -->
+    <!-- Desktop Table -->
     <div class="table-container">
         <table>
             <thead>
@@ -112,6 +430,21 @@
                     data-status="{{ card.status }}"
                     data-price="{{ card.price }}"
                     data-max-salary="{{ max_salary }}"
+                    data-document-type="{{ card.document_type or '' }}"
+                    data-country="{{ card.country or '' }}"
+                    data-civility="{{ card.civility or '' }}"
+                    data-birth-year="{{ card.birth_year or '' }}"
+                    data-person-type="{{ card.document_race or '' }}"
+                    data-tax-income="{{ card.tax_info.income if card.tax_info and card.tax_info.income else '' }}"
+                    data-tax-parts="{{ card.tax_info.parts if card.tax_info and card.tax_info.parts is not none else '' }}"
+                    data-domicile="{{ card.tax_info.domicile if card.tax_info and card.tax_info.domicile else '' }}"
+                    data-seniority="{{ card.seniority or '' }}"
+                    data-contract-type="{{ card.work_contract or '' }}"
+                    data-has-rib="{{ 'true' if card.has_iban else 'false' }}"
+                    data-has-qr-code="{{ 'true' if card.qr_code else 'false' }}"
+                    data-identity-scan="{{ 'true' if card.scan else 'false' }}"
+                    data-tax-pdf="{{ 'true' if card.tax_info and card.tax_info.pdf else 'false' }}"
+                    data-pay-pdf="{{ 'true' if card.pay_pdf else 'false' }}"
                     style="cursor: pointer;"
                     onclick="toggleCardDetails(this)"
                 >
@@ -323,6 +656,307 @@
 </div>
 
 <script>
+// Global variable to store all cards for client-side filtering
+let allCardsData = [];
+
+// Load all cards on page load
+window.addEventListener('DOMContentLoaded', function() {
+    storeCardsData();
+});
+
+// Store cards data for filtering
+function storeCardsData() {
+    allCardsData = [];
+    
+    const rows = document.querySelectorAll('.card-row');
+    rows.forEach(row => {
+        const card = {
+            element: row,
+            detailsElement: row.nextElementSibling,
+            packId: row.dataset.packId,
+            status: row.dataset.status,
+            price: parseFloat(row.dataset.price) || 0,
+            maxSalary: parseFloat(row.dataset.maxSalary) || 0,
+            documentType: row.dataset.documentType || '',
+            country: row.dataset.country || '',
+            civility: row.dataset.civility || '',
+            birthYear: parseInt(row.dataset.birthYear) || null,
+            personType: row.dataset.personType || '',
+            taxIncome: parseFloat(row.dataset.taxIncome) || null,
+            taxParts: parseFloat(row.dataset.taxParts) || null,
+            domicile: row.dataset.domicile || '',
+            seniority: row.dataset.seniority || '',
+            contractType: row.dataset.contractType || '',
+            hasRib: row.dataset.hasRib === 'true',
+            hasQrCode: row.dataset.hasQrCode === 'true',
+            identityScan: row.dataset.identityScan === 'true',
+            taxPdf: row.dataset.taxPdf === 'true',
+            payPdf: row.dataset.payPdf === 'true'
+        };
+        allCardsData.push(card);
+    });
+}
+
+// Toggle advanced filters panel
+function toggleAdvancedFilters() {
+    const content = document.getElementById('advancedFiltersContent');
+    const toggle = document.querySelector('.advanced-filters-toggle');
+    
+    if (content.classList.contains('show')) {
+        content.classList.remove('show');
+        toggle.classList.remove('expanded');
+    } else {
+        content.classList.add('show');
+        toggle.classList.add('expanded');
+    }
+}
+
+// Apply basic filters (from top quick search)
+function applyBasicFilters() {
+    const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+    const statusFilter = document.getElementById('statusFilter')?.value || '';
+    const minPrice = parseFloat(document.getElementById('minPriceInput')?.value) || null;
+    const maxPrice = parseFloat(document.getElementById('maxPriceInput')?.value) || null;
+    const minSalary = parseFloat(document.getElementById('minSalaryInput')?.value) || null;
+    
+    const basicFilters = {
+        searchTerm,
+        statusFilter,
+        minPrice,
+        maxPrice,
+        minSalary
+    };
+    
+    // Apply combined filters
+    applyCombinedFilters(basicFilters);
+}
+
+// Apply advanced filters
+function applyAdvancedFilters() {
+    // Get basic filters
+    const searchTerm = document.getElementById('searchInput')?.value.toLowerCase() || '';
+    const statusFilter = document.getElementById('statusFilter')?.value || '';
+    const minPrice = parseFloat(document.getElementById('minPriceInput')?.value) || null;
+    const maxPrice = parseFloat(document.getElementById('maxPriceInput')?.value) || null;
+    const minSalary = parseFloat(document.getElementById('minSalaryInput')?.value) || null;
+    
+    const basicFilters = {
+        searchTerm,
+        statusFilter,
+        minPrice,
+        maxPrice,
+        minSalary
+    };
+    
+    // Get all advanced filter values
+    const advancedFilters = {
+        documentType: document.getElementById('filterDocumentType')?.value || '',
+        country: document.getElementById('filterCountry')?.value || '',
+        civility: document.getElementById('filterCivility')?.value || '',
+        status: document.getElementById('filterStatus')?.value || '',
+        birthYearFrom: parseInt(document.getElementById('filterBirthYearFrom')?.value) || null,
+        birthYearTo: parseInt(document.getElementById('filterBirthYearTo')?.value) || null,
+        incomeFrom: parseFloat(document.getElementById('filterIncomeFrom')?.value) || null,
+        incomeTo: parseFloat(document.getElementById('filterIncomeTo')?.value) || null,
+        taxParts: parseFloat(document.getElementById('filterTaxParts')?.value) || null,
+        domicile: document.getElementById('filterDomicile')?.value || '',
+        seniority: document.getElementById('filterSeniority')?.value || '',
+        contractType: document.getElementById('filterContractType')?.value || '',
+        personTypes: []
+    };
+    
+    // Get person types checkboxes
+    if (document.getElementById('filterTypeBlack')?.checked) {
+        advancedFilters.personTypes.push('Black');
+    }
+    if (document.getElementById('filterTypeMaghrebin')?.checked) {
+        advancedFilters.personTypes.push('Maghrébin');
+    }
+    
+    // Get boolean filters
+    advancedFilters.hasRib = document.getElementById('filterHasRib')?.checked ? true : null;
+    advancedFilters.hasQrCode = document.getElementById('filterHasQrCode')?.checked ? true : null;
+    advancedFilters.identityScan = document.getElementById('filterIdentityScan')?.checked ? true : null;
+    advancedFilters.taxPdf = document.getElementById('filterTaxPdf')?.checked ? true : null;
+    advancedFilters.payPdf = document.getElementById('filterPayPdf')?.checked ? true : null;
+    
+    // Apply combined filters
+    applyCombinedFilters(basicFilters, advancedFilters);
+}
+
+// Apply combined basic + advanced filters
+function applyCombinedFilters(basicFilters, advancedFilters = null) {
+    let visibleCount = 0;
+    
+    allCardsData.forEach(card => {
+        let matches = true;
+        
+        // Apply basic filters
+        if (basicFilters.searchTerm && !card.packId.toLowerCase().includes(basicFilters.searchTerm)) {
+            matches = false;
+        }
+        
+        if (basicFilters.statusFilter && card.status !== basicFilters.statusFilter) {
+            matches = false;
+        }
+        
+        if (basicFilters.minPrice !== null && card.price < basicFilters.minPrice) {
+            matches = false;
+        }
+        
+        if (basicFilters.maxPrice !== null && card.price > basicFilters.maxPrice) {
+            matches = false;
+        }
+        
+        if (basicFilters.minSalary !== null && card.maxSalary < basicFilters.minSalary) {
+            matches = false;
+        }
+        
+        // Apply advanced filters if provided
+        if (advancedFilters && matches) {
+            // Document type
+            if (advancedFilters.documentType && card.documentType !== advancedFilters.documentType) {
+                matches = false;
+            }
+            
+            // Country
+            if (advancedFilters.country && card.country !== advancedFilters.country) {
+                matches = false;
+            }
+            
+            // Civility
+            if (advancedFilters.civility && card.civility !== advancedFilters.civility) {
+                matches = false;
+            }
+            
+            // Status from advanced filters (overrides basic if set)
+            if (advancedFilters.status && card.status !== advancedFilters.status) {
+                matches = false;
+            }
+            
+            // Birth year range
+            if (advancedFilters.birthYearFrom && card.birthYear && card.birthYear < advancedFilters.birthYearFrom) {
+                matches = false;
+            }
+            if (advancedFilters.birthYearTo && card.birthYear && card.birthYear > advancedFilters.birthYearTo) {
+                matches = false;
+            }
+            
+            // Income range
+            if (advancedFilters.incomeFrom && card.taxIncome && card.taxIncome < advancedFilters.incomeFrom) {
+                matches = false;
+            }
+            if (advancedFilters.incomeTo && card.taxIncome && card.taxIncome > advancedFilters.incomeTo) {
+                matches = false;
+            }
+            
+            // Tax parts
+            if (advancedFilters.taxParts && card.taxParts !== advancedFilters.taxParts) {
+                matches = false;
+            }
+            
+            // Domicile
+            if (advancedFilters.domicile && card.domicile !== advancedFilters.domicile) {
+                matches = false;
+            }
+            
+            // Seniority
+            if (advancedFilters.seniority && card.seniority !== advancedFilters.seniority) {
+                matches = false;
+            }
+            
+            // Contract type
+            if (advancedFilters.contractType && card.contractType !== advancedFilters.contractType) {
+                matches = false;
+            }
+            
+            // Person types
+            if (advancedFilters.personTypes.length > 0) {
+                if (!advancedFilters.personTypes.includes(card.personType)) {
+                    matches = false;
+                }
+            }
+            
+            // Boolean filters
+            if (advancedFilters.hasRib !== null && card.hasRib !== advancedFilters.hasRib) {
+                matches = false;
+            }
+            if (advancedFilters.hasQrCode !== null && card.hasQrCode !== advancedFilters.hasQrCode) {
+                matches = false;
+            }
+            if (advancedFilters.identityScan !== null && card.identityScan !== advancedFilters.identityScan) {
+                matches = false;
+            }
+            if (advancedFilters.taxPdf !== null && card.taxPdf !== advancedFilters.taxPdf) {
+                matches = false;
+            }
+            if (advancedFilters.payPdf !== null && card.payPdf !== advancedFilters.payPdf) {
+                matches = false;
+            }
+        }
+        
+        // Show/hide card
+        if (matches) {
+            card.element.style.display = '';
+            if (card.element.classList.contains('expanded')) {
+                card.detailsElement.style.display = 'table-row';
+            }
+            visibleCount++;
+        } else {
+            card.element.style.display = 'none';
+            card.detailsElement.style.display = 'none';
+        }
+    });
+    
+    console.log(`Filtered: ${visibleCount} cards visible`);
+}
+
+// Reset basic filters only
+function resetBasicFilters() {
+    document.getElementById('searchInput').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('minPriceInput').value = '';
+    document.getElementById('maxPriceInput').value = '';
+    document.getElementById('minSalaryInput').value = '';
+    
+    // Apply filters to show all cards
+    applyBasicFilters();
+}
+
+// Reset advanced filters only
+function resetAdvancedFilters() {
+    // Reset all advanced filter inputs
+    document.getElementById('filterDocumentType').value = '';
+    document.getElementById('filterCountry').value = '';
+    document.getElementById('filterCivility').value = '';
+    document.getElementById('filterStatus').value = '';
+    document.getElementById('filterBirthYearFrom').value = '';
+    document.getElementById('filterBirthYearTo').value = '';
+    document.getElementById('filterIncomeFrom').value = '';
+    document.getElementById('filterIncomeTo').value = '';
+    document.getElementById('filterTaxParts').value = '';
+    document.getElementById('filterDomicile').value = '';
+    document.getElementById('filterSeniority').value = '';
+    document.getElementById('filterContractType').value = '';
+    
+    // Reset checkboxes
+    document.getElementById('filterTypeBlack').checked = false;
+    document.getElementById('filterTypeMaghrebin').checked = false;
+    document.getElementById('filterHasRib').checked = false;
+    document.getElementById('filterHasQrCode').checked = false;
+    document.getElementById('filterIdentityScan').checked = false;
+    document.getElementById('filterTaxPdf').checked = false;
+    document.getElementById('filterPayPdf').checked = false;
+    
+    // Re-apply basic filters (keep them active)
+    applyBasicFilters();
+}
+
+// Save search (placeholder function)
+function saveSearch() {
+    alert('Функция сохранения поиска будет реализована позже');
+}
+
 // Toggle card details
 function toggleCardDetails(row) {
     const detailsRow = row.nextElementSibling;
@@ -340,54 +974,19 @@ function toggleCardDetails(row) {
     }
 }
 
-// Filter cards
-function filterCards() {
-    const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-    const statusFilter = document.getElementById('statusFilter').value;
-    const minPrice = parseFloat(document.getElementById('minPriceInput').value) || 0;
-    const maxPrice = parseFloat(document.getElementById('maxPriceInput').value) || Infinity;
-    const minSalary = parseFloat(document.getElementById('minSalaryInput').value) || 0;
+// Toggle mobile card details
+function toggleMobileCard(header) {
+    const card = header.parentElement;
+    const details = card.querySelector('.mobile-card-details');
+    const toggle = header.querySelector('.mobile-card-toggle');
     
-    const rows = document.querySelectorAll('.card-row');
-    let visibleCount = 0;
-    
-    rows.forEach(row => {
-        const packId = row.dataset.packId.toLowerCase();
-        const status = row.dataset.status;
-        const price = parseFloat(row.dataset.price) || 0;
-        const maxSalaryInRow = parseFloat(row.dataset.maxSalary) || 0;
-        
-        const matches = 
-            (!searchTerm || packId.includes(searchTerm)) &&
-            (!statusFilter || status === statusFilter) &&
-            (price >= minPrice && price <= maxPrice) &&
-            (maxSalaryInRow >= minSalary);
-        
-        const detailsRow = row.nextElementSibling;
-        
-        if (matches) {
-            row.style.display = '';
-            if (row.classList.contains('expanded')) {
-                detailsRow.style.display = 'table-row';
-            }
-            visibleCount++;
-        } else {
-            row.style.display = 'none';
-            detailsRow.style.display = 'none';
-        }
-    });
-    
-    document.getElementById('resultsCount').textContent = `${visibleCount} résultat(s)`;
-}
-
-// Reset filters
-function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    document.getElementById('statusFilter').value = '';
-    document.getElementById('minPriceInput').value = '';
-    document.getElementById('maxPriceInput').value = '';
-    document.getElementById('minSalaryInput').value = '';
-    filterCards();
+    if (details.classList.contains('show')) {
+        details.classList.remove('show');
+        toggle.classList.remove('expanded');
+    } else {
+        details.classList.add('show');
+        toggle.classList.add('expanded');
+    }
 }
 </script>
 {% endblock %}

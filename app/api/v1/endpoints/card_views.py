@@ -24,10 +24,37 @@ templates.env.filters['format_price'] = format_price
 @router.get("/cards", response_class=HTMLResponse)
 async def cards_list(request: Request, db: Session = Depends(get_db)):
     """Page with list of cards"""
-    cards = crud_card.get_cards(db, skip=0, limit=100)
+    cards = crud_card.get_cards(db, skip=0, limit=1000)
+    
+    # Get unique values for filter dropdowns
+    all_cards = crud_card.get_cards(db, skip=0, limit=10000)
+    
+    # Extract unique values
+    document_types = sorted(set(card.document_type for card in all_cards if card.document_type))
+    countries = sorted(set(card.country for card in all_cards if card.country))
+    civilities = sorted(set(card.civility for card in all_cards if card.civility))
+    seniorities = sorted(set(card.seniority for card in all_cards if card.seniority))
+    contract_types = sorted(set(card.work_contract for card in all_cards if card.work_contract))
+    
+    # Extract domiciles from tax_info JSON
+    domiciles = set()
+    for card in all_cards:
+        if card.tax_info and card.tax_info.get('domicile'):
+            domiciles.add(str(card.tax_info['domicile']))
+    domiciles = sorted(domiciles)
+    
     return templates.TemplateResponse(
         "cards.html",
-        {"request": request, "cards": cards}
+        {
+            "request": request,
+            "cards": cards,
+            "document_types": document_types,
+            "countries": countries,
+            "civilities": civilities,
+            "seniorities": seniorities,
+            "contract_types": contract_types,
+            "domiciles": domiciles
+        }
     )
 
 

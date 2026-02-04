@@ -86,3 +86,106 @@ def search_cards(
         query = query.filter(Card.status == status)
     
     return query.offset(skip).limit(limit).all()
+
+
+def filter_cards(
+    db: Session,
+    filters: dict
+) -> List[Card]:
+    """Advanced filtering for cards"""
+    from sqlalchemy import and_, or_, cast, Float
+    
+    query = db.query(Card)
+    conditions = []
+    
+    # Basic filters
+    if filters.get('search'):
+        conditions.append(Card.pack_id.ilike(f"%{filters['search']}%"))
+    
+    if filters.get('status'):
+        conditions.append(Card.status == filters['status'])
+    
+    # Identity filters
+    if filters.get('document_type'):
+        conditions.append(Card.document_type == filters['document_type'])
+    
+    if filters.get('country'):
+        conditions.append(Card.country == filters['country'])
+    
+    if filters.get('person_type'):
+        person_types = filters['person_type']
+        type_conditions = []
+        for ptype in person_types:
+            type_conditions.append(Card.document_race == ptype)
+        if type_conditions:
+            conditions.append(or_(*type_conditions))
+    
+    if filters.get('civility'):
+        conditions.append(Card.civility == filters['civility'])
+    
+    # Birth year range
+    if filters.get('birth_year_from'):
+        conditions.append(Card.birth_year >= filters['birth_year_from'])
+    
+    if filters.get('birth_year_to'):
+        conditions.append(Card.birth_year <= filters['birth_year_to'])
+    
+    # Tax filters (JSON field)
+    if filters.get('taxable_income_from'):
+        conditions.append(
+            cast(Card.tax_info['income'], Float) >= filters['taxable_income_from']
+        )
+    
+    if filters.get('taxable_income_to'):
+        conditions.append(
+            cast(Card.tax_info['income'], Float) <= filters['taxable_income_to']
+        )
+    
+    if filters.get('tax_parts') is not None:
+        conditions.append(
+            cast(Card.tax_info['parts'], Float) == filters['tax_parts']
+        )
+    
+    if filters.get('domicile'):
+        conditions.append(Card.tax_info['domicile'].astext == str(filters['domicile']))
+    
+    # Work filters
+    if filters.get('seniority'):
+        conditions.append(Card.seniority == filters['seniority'])
+    
+    if filters.get('contract_type'):
+        conditions.append(Card.work_contract == filters['contract_type'])
+    
+    # Document filters
+    if filters.get('has_rib') is not None:
+        conditions.append(Card.has_iban == filters['has_rib'])
+    
+    if filters.get('has_qr_code') is not None:
+        conditions.append(Card.qr_code == filters['has_qr_code'])
+    
+    # PDF filters
+    if filters.get('identity_scan') is not None:
+        conditions.append(Card.scan == filters['identity_scan'])
+    
+    if filters.get('tax_pdf') is not None:
+        conditions.append(Card.tax_info['pdf'].astext == ('true' if filters['tax_pdf'] else 'false'))
+    
+    if filters.get('pay_pdf') is not None:
+        conditions.append(Card.pay_pdf == filters['pay_pdf'])
+    
+    # Price filters
+    if filters.get('min_price') is not None:
+        conditions.append(Card.price >= filters['min_price'])
+    
+    if filters.get('max_price') is not None:
+        conditions.append(Card.price <= filters['max_price'])
+    
+    # Apply all conditions
+    if conditions:
+        query = query.filter(and_(*conditions))
+    
+    # Pagination
+    skip = filters.get('skip', 0)
+    limit = filters.get('limit', 100)
+    
+    return query.offset(skip).limit(limit).all()
