@@ -28,6 +28,7 @@ class CardFilters(BaseModel):
     # Work filters
     seniority: Optional[str] = None
     contract_type: Optional[str] = None
+    company_type: Optional[str] = None
     
     # Document filters
     has_rib: Optional[bool] = None  # has_iban

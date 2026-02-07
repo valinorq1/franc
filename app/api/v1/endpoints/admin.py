@@ -28,6 +28,22 @@ async def admin_list(request: Request, db: Session = Depends(get_db)):
     )
 
 
+@router.get("/admin/check-pack-id/{pack_id}")
+async def check_pack_id(
+    pack_id: str, 
+    exclude_id: Optional[int] = None,
+    db: Session = Depends(get_db)
+):
+    """Check if pack_id already exists (optionally excluding a specific card ID)"""
+    existing_card = crud_card.get_card_by_pack_id(db, pack_id)
+    
+    # If card exists and it's not the one being edited
+    if existing_card and (exclude_id is None or existing_card.id != exclude_id):
+        return {"exists": True, "card_id": existing_card.id}
+    
+    return {"exists": False}
+
+
 @router.get("/admin/create", response_class=HTMLResponse)
 async def admin_create_form(request: Request):
     """Admin page - create new card form"""
@@ -58,31 +74,23 @@ async def admin_create_card(
     status: str = Form(...),
     price: float = Form(...),
     comment: Optional[str] = Form(None),
-    
-    # Identity fields
+    civility: Optional[str] = Form(None),
     document_type: Optional[str] = Form(None),
     quality: Optional[str] = Form(None),
     black_and_white: bool = Form(False),
-    scan: bool = Form(False),
+    scan_id_type: Optional[str] = Form(None),
     birth_year: Optional[int] = Form(None),
     expiry_year: Optional[int] = Form(None),
     document_race: Optional[str] = Form(None),
     country: Optional[str] = Form(None),
     borders_visible: bool = Form(False),
-    civility: Optional[str] = Form(None),
     additional_document: bool = Form(False),
-    
-    # Tax info JSON
     tax_year: Optional[int] = Form(None),
     tax_income: Optional[float] = Form(None),
     tax_parts: Optional[float] = Form(None),
     tax_domicile: Optional[int] = Form(None),
     tax_pdf: bool = Form(False),
-    
-    # Pay records JSON (as string)
     pay_records_json: Optional[str] = Form(None),
-    
-    # Additional fields
     pay_pdf: bool = Form(False),
     qr_code: bool = Form(False),
     bank_code: Optional[str] = Form(None),
@@ -90,10 +98,10 @@ async def admin_create_card(
     seniority: Optional[str] = Form(None),
     has_iban: bool = Form(False),
     company_name: Optional[str] = Form(None),
+    company_type: Optional[str] = Form(None),
     work_contract: Optional[str] = Form(None),
 ):
     """Create new card"""
-    
     # Prepare tax_info
     tax_info = None
     if tax_year or tax_income:
@@ -112,6 +120,9 @@ async def admin_create_card(
             pay_records = json.loads(pay_records_json)
         except:
             pay_records = None
+    
+    # Convert scan_id_type to boolean scan
+    scan = scan_id_type == "SCAN" if scan_id_type else False
     
     # Create card
     card_data = CardCreate(
@@ -139,6 +150,7 @@ async def admin_create_card(
         seniority=seniority,
         has_iban=has_iban,
         company_name=company_name,
+        company_type=company_type,
         work_contract=work_contract
     )
     
@@ -160,7 +172,7 @@ async def admin_update_card(
     document_type: Optional[str] = Form(None),
     quality: Optional[str] = Form(None),
     black_and_white: bool = Form(False),
-    scan: bool = Form(False),
+    scan_id_type: Optional[str] = Form(None),
     birth_year: Optional[int] = Form(None),
     expiry_year: Optional[int] = Form(None),
     document_race: Optional[str] = Form(None),
@@ -187,6 +199,7 @@ async def admin_update_card(
     seniority: Optional[str] = Form(None),
     has_iban: bool = Form(False),
     company_name: Optional[str] = Form(None),
+    company_type: Optional[str] = Form(None),
     work_contract: Optional[str] = Form(None),
 ):
     """Update existing card"""
@@ -209,6 +222,9 @@ async def admin_update_card(
             pay_records = json.loads(pay_records_json)
         except:
             pay_records = None
+    
+    # Convert scan_id_type to boolean scan
+    scan = scan_id_type == "SCAN" if scan_id_type else False
     
     # Update card
     card_data = CardUpdate(
@@ -236,6 +252,7 @@ async def admin_update_card(
         seniority=seniority,
         has_iban=has_iban,
         company_name=company_name,
+        company_type=company_type,
         work_contract=work_contract
     )
     

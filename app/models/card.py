@@ -49,6 +49,7 @@ class Card(Base):
     seniority = Column(String(50), nullable=True)           # Ancienneté
     has_iban = Column(Boolean, default=False)               # Has IBAN
     company_name = Column(String(255), nullable=True)       # Nom entreprise
+    company_type = Column(String(100), nullable=True)       # Type de société (Fonctionnaire, +100 personne, -100 personne)
     work_contract = Column(String(255), nullable=True)      # Contrat de travail
     created_by = Column(String(255), nullable=True)         # Créé par
     

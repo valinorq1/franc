@@ -246,9 +246,10 @@ table tbody tr.expanded {
     transition: all 0.2s;
 }
 
-.pay-record-row:hover {
+/* Hover effect removed per user request */
+/* .pay-record-row:hover {
     background: var(--bg-tertiary) !important;
-}
+} */
 
 /* Form sections */
 .form-section {

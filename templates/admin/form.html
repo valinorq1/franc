@@ -70,7 +70,40 @@
                 </div>
                 <div>
                     <label>Pays</label>
-                    <input type="text" name="country" value="{{ card.country if card else '' }}" placeholder="France">
+                    <input type="text" name="country" list="countries-list" value="{{ card.country if card else '' }}" placeholder="France">
+                    <datalist id="countries-list">
+                        <option value="France">
+                        <option value="Belgique">
+                        <option value="Suisse">
+                        <option value="Luxembourg">
+                        <option value="Canada">
+                        <option value="Monaco">
+                        <option value="Allemagne">
+                        <option value="Italie">
+                        <option value="Espagne">
+                        <option value="Portugal">
+                        <option value="Royaume-Uni">
+                        <option value="Pays-Bas">
+                        <option value="Maroc">
+                        <option value="Algérie">
+                        <option value="Tunisie">
+                        <option value="Sénégal">
+                        <option value="Côte d'Ivoire">
+                        <option value="Mali">
+                        <option value="Cameroun">
+                        <option value="États-Unis">
+                        <option value="Chine">
+                        <option value="Inde">
+                        <option value="Brésil">
+                        <option value="Mexique">
+                        <option value="Argentine">
+                        <option value="Colombie">
+                        <option value="Japon">
+                        <option value="Corée du Sud">
+                        <option value="Thaïlande">
+                        <option value="Vietnam">
+                        <option value="Philippines">
+                    </datalist>
                 </div>
                 <div>
                     <label>Qualité</label>
@@ -87,14 +120,22 @@
                 </div>
             </div>
             
+            <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+                <div>
+                    <label>Scan ID</label>
+                    <select name="scan_id_type">
+                        <option value="">Non spécifié</option>
+                        <option value="SCAN" {% if card and card.scan %}selected{% endif %}>SCAN</option>
+                        <option value="PHOTO" {% if card and not card.scan %}selected{% endif %}>PHOTO</option>
+                    </select>
+                </div>
+                <div></div>
+            </div>
+            
             <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                     <input type="checkbox" name="black_and_white" value="true" {% if card and card.black_and_white %}checked{% endif %}>
                     <span class="text-sm">Noir et Blanc</span>
-                </label>
-                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
-                    <input type="checkbox" name="scan" value="true" {% if card and card.scan %}checked{% endif %}>
-                    <span class="text-sm">SCAN (décocher si c'est une photo)</span>
                 </label>
                 <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
                     <input type="checkbox" name="borders_visible" value="true" {% if card and card.borders_visible %}checked{% endif %}>
@@ -126,7 +167,110 @@
                 </div>
                 <div>
                     <label>Domiciliation</label>
-                    <input type="number" name="tax_domicile" value="{{ card.tax_info.domicile if card and card.tax_info else '' }}" placeholder="75">
+                    <select name="tax_domicile">
+                        <option value="">Choisir...</option>
+                        <option value="01" {% if card and card.tax_info and card.tax_info.domicile == 1 %}selected{% endif %}>01 : Ain</option>
+                        <option value="02" {% if card and card.tax_info and card.tax_info.domicile == 2 %}selected{% endif %}>02 : Aisne</option>
+                        <option value="03" {% if card and card.tax_info and card.tax_info.domicile == 3 %}selected{% endif %}>03 : Allier</option>
+                        <option value="04" {% if card and card.tax_info and card.tax_info.domicile == 4 %}selected{% endif %}>04 : Alpes-de-Haute-Provence</option>
+                        <option value="05" {% if card and card.tax_info and card.tax_info.domicile == 5 %}selected{% endif %}>05 : Hautes-Alpes</option>
+                        <option value="06" {% if card and card.tax_info and card.tax_info.domicile == 6 %}selected{% endif %}>06 : Alpes-Maritimes</option>
+                        <option value="07" {% if card and card.tax_info and card.tax_info.domicile == 7 %}selected{% endif %}>07 : Ardèche</option>
+                        <option value="08" {% if card and card.tax_info and card.tax_info.domicile == 8 %}selected{% endif %}>08 : Ardennes</option>
+                        <option value="09" {% if card and card.tax_info and card.tax_info.domicile == 9 %}selected{% endif %}>09 : Ariège</option>
+                        <option value="10" {% if card and card.tax_info and card.tax_info.domicile == 10 %}selected{% endif %}>10 : Aube</option>
+                        <option value="11" {% if card and card.tax_info and card.tax_info.domicile == 11 %}selected{% endif %}>11 : Aude</option>
+                        <option value="12" {% if card and card.tax_info and card.tax_info.domicile == 12 %}selected{% endif %}>12 : Aveyron</option>
+                        <option value="13" {% if card and card.tax_info and card.tax_info.domicile == 13 %}selected{% endif %}>13 : Bouches-du-Rhône</option>
+                        <option value="14" {% if card and card.tax_info and card.tax_info.domicile == 14 %}selected{% endif %}>14 : Calvados</option>
+                        <option value="15" {% if card and card.tax_info and card.tax_info.domicile == 15 %}selected{% endif %}>15 : Cantal</option>
+                        <option value="16" {% if card and card.tax_info and card.tax_info.domicile == 16 %}selected{% endif %}>16 : Charente</option>
+                        <option value="17" {% if card and card.tax_info and card.tax_info.domicile == 17 %}selected{% endif %}>17 : Charente-Maritime</option>
+                        <option value="18" {% if card and card.tax_info and card.tax_info.domicile == 18 %}selected{% endif %}>18 : Cher</option>
+                        <option value="19" {% if card and card.tax_info and card.tax_info.domicile == 19 %}selected{% endif %}>19 : Corrèze</option>
+                        <option value="2A" {% if card and card.tax_info and card.tax_info.domicile == '2A' %}selected{% endif %}>2A : Corse-du-Sud</option>
+                        <option value="2B" {% if card and card.tax_info and card.tax_info.domicile == '2B' %}selected{% endif %}>2B : Haute-Corse</option>
+                        <option value="21" {% if card and card.tax_info and card.tax_info.domicile == 21 %}selected{% endif %}>21 : Côte-d'Or</option>
+                        <option value="22" {% if card and card.tax_info and card.tax_info.domicile == 22 %}selected{% endif %}>22 : Côtes-d'Armor</option>
+                        <option value="23" {% if card and card.tax_info and card.tax_info.domicile == 23 %}selected{% endif %}>23 : Creuse</option>
+                        <option value="24" {% if card and card.tax_info and card.tax_info.domicile == 24 %}selected{% endif %}>24 : Dordogne</option>
+                        <option value="25" {% if card and card.tax_info and card.tax_info.domicile == 25 %}selected{% endif %}>25 : Doubs</option>
+                        <option value="26" {% if card and card.tax_info and card.tax_info.domicile == 26 %}selected{% endif %}>26 : Drôme</option>
+                        <option value="27" {% if card and card.tax_info and card.tax_info.domicile == 27 %}selected{% endif %}>27 : Eure</option>
+                        <option value="28" {% if card and card.tax_info and card.tax_info.domicile == 28 %}selected{% endif %}>28 : Eure-et-Loir</option>
+                        <option value="29" {% if card and card.tax_info and card.tax_info.domicile == 29 %}selected{% endif %}>29 : Finistère</option>
+                        <option value="30" {% if card and card.tax_info and card.tax_info.domicile == 30 %}selected{% endif %}>30 : Gard</option>
+                        <option value="31" {% if card and card.tax_info and card.tax_info.domicile == 31 %}selected{% endif %}>31 : Haute-Garonne</option>
+                        <option value="32" {% if card and card.tax_info and card.tax_info.domicile == 32 %}selected{% endif %}>32 : Gers</option>
+                        <option value="33" {% if card and card.tax_info and card.tax_info.domicile == 33 %}selected{% endif %}>33 : Gironde</option>
+                        <option value="34" {% if card and card.tax_info and card.tax_info.domicile == 34 %}selected{% endif %}>34 : Hérault</option>
+                        <option value="35" {% if card and card.tax_info and card.tax_info.domicile == 35 %}selected{% endif %}>35 : Ille-et-Vilaine</option>
+                        <option value="36" {% if card and card.tax_info and card.tax_info.domicile == 36 %}selected{% endif %}>36 : Indre</option>
+                        <option value="37" {% if card and card.tax_info and card.tax_info.domicile == 37 %}selected{% endif %}>37 : Indre-et-Loire</option>
+                        <option value="38" {% if card and card.tax_info and card.tax_info.domicile == 38 %}selected{% endif %}>38 : Isère</option>
+                        <option value="39" {% if card and card.tax_info and card.tax_info.domicile == 39 %}selected{% endif %}>39 : Jura</option>
+                        <option value="40" {% if card and card.tax_info and card.tax_info.domicile == 40 %}selected{% endif %}>40 : Landes</option>
+                        <option value="41" {% if card and card.tax_info and card.tax_info.domicile == 41 %}selected{% endif %}>41 : Loir-et-Cher</option>
+                        <option value="42" {% if card and card.tax_info and card.tax_info.domicile == 42 %}selected{% endif %}>42 : Loire</option>
+                        <option value="43" {% if card and card.tax_info and card.tax_info.domicile == 43 %}selected{% endif %}>43 : Haute-Loire</option>
+                        <option value="44" {% if card and card.tax_info and card.tax_info.domicile == 44 %}selected{% endif %}>44 : Loire-Atlantique</option>
+                        <option value="45" {% if card and card.tax_info and card.tax_info.domicile == 45 %}selected{% endif %}>45 : Loiret</option>
+                        <option value="46" {% if card and card.tax_info and card.tax_info.domicile == 46 %}selected{% endif %}>46 : Lot</option>
+                        <option value="47" {% if card and card.tax_info and card.tax_info.domicile == 47 %}selected{% endif %}>47 : Lot-et-Garonne</option>
+                        <option value="48" {% if card and card.tax_info and card.tax_info.domicile == 48 %}selected{% endif %}>48 : Lozère</option>
+                        <option value="49" {% if card and card.tax_info and card.tax_info.domicile == 49 %}selected{% endif %}>49 : Maine-et-Loire</option>
+                        <option value="50" {% if card and card.tax_info and card.tax_info.domicile == 50 %}selected{% endif %}>50 : Manche</option>
+                        <option value="51" {% if card and card.tax_info and card.tax_info.domicile == 51 %}selected{% endif %}>51 : Marne</option>
+                        <option value="52" {% if card and card.tax_info and card.tax_info.domicile == 52 %}selected{% endif %}>52 : Haute-Marne</option>
+                        <option value="53" {% if card and card.tax_info and card.tax_info.domicile == 53 %}selected{% endif %}>53 : Mayenne</option>
+                        <option value="54" {% if card and card.tax_info and card.tax_info.domicile == 54 %}selected{% endif %}>54 : Meurthe-et-Moselle</option>
+                        <option value="55" {% if card and card.tax_info and card.tax_info.domicile == 55 %}selected{% endif %}>55 : Meuse</option>
+                        <option value="56" {% if card and card.tax_info and card.tax_info.domicile == 56 %}selected{% endif %}>56 : Morbihan</option>
+                        <option value="57" {% if card and card.tax_info and card.tax_info.domicile == 57 %}selected{% endif %}>57 : Moselle</option>
+                        <option value="58" {% if card and card.tax_info and card.tax_info.domicile == 58 %}selected{% endif %}>58 : Nièvre</option>
+                        <option value="59" {% if card and card.tax_info and card.tax_info.domicile == 59 %}selected{% endif %}>59 : Nord</option>
+                        <option value="60" {% if card and card.tax_info and card.tax_info.domicile == 60 %}selected{% endif %}>60 : Oise</option>
+                        <option value="61" {% if card and card.tax_info and card.tax_info.domicile == 61 %}selected{% endif %}>61 : Orne</option>
+                        <option value="62" {% if card and card.tax_info and card.tax_info.domicile == 62 %}selected{% endif %}>62 : Pas-de-Calais</option>
+                        <option value="63" {% if card and card.tax_info and card.tax_info.domicile == 63 %}selected{% endif %}>63 : Puy-de-Dôme</option>
+                        <option value="64" {% if card and card.tax_info and card.tax_info.domicile == 64 %}selected{% endif %}>64 : Pyrénées-Atlantiques</option>
+                        <option value="65" {% if card and card.tax_info and card.tax_info.domicile == 65 %}selected{% endif %}>65 : Hautes-Pyrénées</option>
+                        <option value="66" {% if card and card.tax_info and card.tax_info.domicile == 66 %}selected{% endif %}>66 : Pyrénées-Orientales</option>
+                        <option value="67" {% if card and card.tax_info and card.tax_info.domicile == 67 %}selected{% endif %}>67 : Bas-Rhin</option>
+                        <option value="68" {% if card and card.tax_info and card.tax_info.domicile == 68 %}selected{% endif %}>68 : Haut-Rhin</option>
+                        <option value="69" {% if card and card.tax_info and card.tax_info.domicile == 69 %}selected{% endif %}>69 : Rhône</option>
+                        <option value="70" {% if card and card.tax_info and card.tax_info.domicile == 70 %}selected{% endif %}>70 : Haute-Saône</option>
+                        <option value="71" {% if card and card.tax_info and card.tax_info.domicile == 71 %}selected{% endif %}>71 : Saône-et-Loire</option>
+                        <option value="72" {% if card and card.tax_info and card.tax_info.domicile == 72 %}selected{% endif %}>72 : Sarthe</option>
+                        <option value="73" {% if card and card.tax_info and card.tax_info.domicile == 73 %}selected{% endif %}>73 : Savoie</option>
+                        <option value="74" {% if card and card.tax_info and card.tax_info.domicile == 74 %}selected{% endif %}>74 : Haute-Savoie</option>
+                        <option value="75" {% if card and card.tax_info and card.tax_info.domicile == 75 %}selected{% endif %}>75 : Paris</option>
+                        <option value="76" {% if card and card.tax_info and card.tax_info.domicile == 76 %}selected{% endif %}>76 : Seine-Maritime</option>
+                        <option value="77" {% if card and card.tax_info and card.tax_info.domicile == 77 %}selected{% endif %}>77 : Seine-et-Marne</option>
+                        <option value="78" {% if card and card.tax_info and card.tax_info.domicile == 78 %}selected{% endif %}>78 : Yvelines</option>
+                        <option value="79" {% if card and card.tax_info and card.tax_info.domicile == 79 %}selected{% endif %}>79 : Deux-Sèvres</option>
+                        <option value="80" {% if card and card.tax_info and card.tax_info.domicile == 80 %}selected{% endif %}>80 : Somme</option>
+                        <option value="81" {% if card and card.tax_info and card.tax_info.domicile == 81 %}selected{% endif %}>81 : Tarn</option>
+                        <option value="82" {% if card and card.tax_info and card.tax_info.domicile == 82 %}selected{% endif %}>82 : Tarn-et-Garonne</option>
+                        <option value="83" {% if card and card.tax_info and card.tax_info.domicile == 83 %}selected{% endif %}>83 : Var</option>
+                        <option value="84" {% if card and card.tax_info and card.tax_info.domicile == 84 %}selected{% endif %}>84 : Vaucluse</option>
+                        <option value="85" {% if card and card.tax_info and card.tax_info.domicile == 85 %}selected{% endif %}>85 : Vendée</option>
+                        <option value="86" {% if card and card.tax_info and card.tax_info.domicile == 86 %}selected{% endif %}>86 : Vienne</option>
+                        <option value="87" {% if card and card.tax_info and card.tax_info.domicile == 87 %}selected{% endif %}>87 : Haute-Vienne</option>
+                        <option value="88" {% if card and card.tax_info and card.tax_info.domicile == 88 %}selected{% endif %}>88 : Vosges</option>
+                        <option value="89" {% if card and card.tax_info and card.tax_info.domicile == 89 %}selected{% endif %}>89 : Yonne</option>
+                        <option value="90" {% if card and card.tax_info and card.tax_info.domicile == 90 %}selected{% endif %}>90 : Territoire de Belfort</option>
+                        <option value="91" {% if card and card.tax_info and card.tax_info.domicile == 91 %}selected{% endif %}>91 : Essonne</option>
+                        <option value="92" {% if card and card.tax_info and card.tax_info.domicile == 92 %}selected{% endif %}>92 : Hauts-de-Seine</option>
+                        <option value="93" {% if card and card.tax_info and card.tax_info.domicile == 93 %}selected{% endif %}>93 : Seine-Saint-Denis</option>
+                        <option value="94" {% if card and card.tax_info and card.tax_info.domicile == 94 %}selected{% endif %}>94 : Val-de-Marne</option>
+                        <option value="95" {% if card and card.tax_info and card.tax_info.domicile == 95 %}selected{% endif %}>95 : Val-d'Oise</option>
+                        <option value="971" {% if card and card.tax_info and card.tax_info.domicile == 971 %}selected{% endif %}>971 : Guadeloupe</option>
+                        <option value="972" {% if card and card.tax_info and card.tax_info.domicile == 972 %}selected{% endif %}>972 : Martinique</option>
+                        <option value="973" {% if card and card.tax_info and card.tax_info.domicile == 973 %}selected{% endif %}>973 : Guyane</option>
+                        <option value="974" {% if card and card.tax_info and card.tax_info.domicile == 974 %}selected{% endif %}>974 : La Réunion</option>
+                        <option value="976" {% if card and card.tax_info and card.tax_info.domicile == 976 %}selected{% endif %}>976 : Mayotte</option>
+                    </select>
                 </div>
             </div>
             
@@ -186,6 +330,15 @@
                 <div>
                     <label>Nom entreprise</label>
                     <input type="text" name="company_name" value="{{ card.company_name if card else '' }}">
+                </div>
+                <div>
+                    <label>Type de société</label>
+                    <select name="company_type">
+                        <option value="">Choisir...</option>
+                        <option value="Fonctionnaire" {% if card and card.company_type == 'Fonctionnaire' %}selected{% endif %}>Fonctionnaire</option>
+                        <option value="+100 personne" {% if card and card.company_type == '+100 personne' %}selected{% endif %}>+100 personne</option>
+                        <option value="-100 personne" {% if card and card.company_type == '-100 personne' %}selected{% endif %}>-100 personne</option>
+                    </select>
                 </div>
                 <div>
                     <label>Contrat de travail</label>
@@ -297,6 +450,85 @@ function collectPayRecords() {
     document.getElementById('payRecordsJson').value = JSON.stringify(records);
 }
 
+// Pack ID validation
+let packIdTimeout;
+const packIdInput = document.querySelector('input[name="pack_id"]');
+const packIdContainer = packIdInput.parentElement;
+
+function checkPackId(packId) {
+    if (!packId || packId.trim() === '') {
+        removePackIdError();
+        return;
+    }
+    
+    // Build URL with optional exclude_id for edit mode
+    let url = `/admin/check-pack-id/${encodeURIComponent(packId)}`;
+    {% if mode == 'edit' and card %}
+    url += `?exclude_id={{ card.id }}`;
+    {% endif %}
+    
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            if (data.exists) {
+                showPackIdError('⚠️ Ce Pack ID existe déjà dans la base de données');
+            } else {
+                removePackIdError();
+            }
+        })
+        .catch(error => {
+            console.error('Error checking pack_id:', error);
+        });
+}
+
+function showPackIdError(message) {
+    removePackIdError();
+    
+    packIdInput.style.borderColor = '#ef4444';
+    packIdInput.style.backgroundColor = '#fef2f2';
+    
+    const errorDiv = document.createElement('div');
+    errorDiv.id = 'pack-id-error';
+    errorDiv.style.color = '#ef4444';
+    errorDiv.style.fontSize = '0.875rem';
+    errorDiv.style.marginTop = '0.25rem';
+    errorDiv.style.display = 'flex';
+    errorDiv.style.alignItems = 'center';
+    errorDiv.style.gap = '0.25rem';
+    errorDiv.innerHTML = `⚠️ ${message}`;
+    
+    packIdContainer.appendChild(errorDiv);
+}
+
+function removePackIdError() {
+    const existingError = document.getElementById('pack-id-error');
+    if (existingError) {
+        existingError.remove();
+    }
+    packIdInput.style.borderColor = '';
+    packIdInput.style.backgroundColor = '';
+}
+
+// Add event listener for pack_id input
+packIdInput.addEventListener('input', function(e) {
+    clearTimeout(packIdTimeout);
+    packIdTimeout = setTimeout(() => {
+        checkPackId(e.target.value);
+    }, 500); // Wait 500ms after user stops typing
+});
+
+// Prevent form submission if pack_id exists
+document.querySelector('form').addEventListener('submit', function(e) {
+    const packIdError = document.getElementById('pack-id-error');
+    if (packIdError) {
+        e.preventDefault();
+        packIdInput.focus();
+        packIdInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return false;
+    }
+    collectPayRecords();
+});
+
 // Initialize with existing records
 document.addEventListener('DOMContentLoaded', function() {
     {% if card and card.pay_records %}
@@ -308,11 +540,6 @@ document.addEventListener('DOMContentLoaded', function() {
     // Add one empty row by default
     addPayRecord();
     {% endif %}
-    
-    // Attach form submission handler
-    document.querySelector('form').addEventListener('submit', function(e) {
-        collectPayRecords();
-    });
 });
 </script>
 

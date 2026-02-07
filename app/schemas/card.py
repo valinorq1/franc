@@ -53,6 +53,7 @@ class CardBase(BaseModel):
     seniority: Optional[str] = None
     has_iban: bool = False
     company_name: Optional[str] = None
+    company_type: Optional[str] = None
     work_contract: Optional[str] = None
     created_by: Optional[str] = None
 
@@ -88,6 +89,7 @@ class CardUpdate(BaseModel):
     seniority: Optional[str] = None
     has_iban: Optional[bool] = None
     company_name: Optional[str] = None
+    company_type: Optional[str] = None
     work_contract: Optional[str] = None
 
 

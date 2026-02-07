@@ -126,16 +126,6 @@
                     </select>
                 </div>
                 
-                <!-- Statut -->
-                <div class="filter-group">
-                    <label>Statut</label>
-                    <select id="filterStatus">
-                        <option value="">Tous</option>
-                        <option value="Disponible">Disponible</option>
-                        <option value="Actif">Actif</option>
-                    </select>
-                </div>
-                
                 <!-- Année de naissance -->
                 <div class="filter-group">
                     <label>Année de naissance</label>
@@ -182,14 +172,14 @@
                     </select>
                 </div>
                 
-                <!-- Type de contrat -->
+                <!-- Type de société -->
                 <div class="filter-group">
-                    <label>Type de contrat</label>
-                    <select id="filterContractType">
-                        <option value="">Type de contrat</option>
-                        {% for contract in contract_types %}
-                        <option value="{{ contract }}">{{ contract }}</option>
-                        {% endfor %}
+                    <label>Type de société</label>
+                    <select id="filterCompanyType">
+                        <option value="">Type de société</option>
+                        <option value="Fonctionnaire">Fonctionnaire</option>
+                        <option value="+100 personne">+100 personne</option>
+                        <option value="-100 personne">-100 personne</option>
                     </select>
                 </div>
             </div>
@@ -207,6 +197,18 @@
                         <div class="checkbox-item">
                             <input type="checkbox" id="filterTypeMaghrebin" value="Maghrébin">
                             <label for="filterTypeMaghrebin">Maghrébin</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTypeLatino" value="Latino">
+                            <label for="filterTypeLatino">Latino</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTypeAsiatique" value="Asiatique">
+                            <label for="filterTypeAsiatique">Asiatique</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="filterTypeIndien" value="Indien">
+                            <label for="filterTypeIndien">Indien</label>
                         </div>
                     </div>
                 </div>
@@ -439,7 +441,7 @@
                     data-tax-parts="{{ card.tax_info.parts if card.tax_info and card.tax_info.parts is not none else '' }}"
                     data-domicile="{{ card.tax_info.domicile if card.tax_info and card.tax_info.domicile else '' }}"
                     data-seniority="{{ card.seniority or '' }}"
-                    data-contract-type="{{ card.work_contract or '' }}"
+                    data-company-type="{{ card.company_type or '' }}"
                     data-has-rib="{{ 'true' if card.has_iban else 'false' }}"
                     data-has-qr-code="{{ 'true' if card.qr_code else 'false' }}"
                     data-identity-scan="{{ 'true' if card.scan else 'false' }}"
@@ -451,7 +453,7 @@
                     <td style="text-align: center;">
                         <span class="expand-icon">▶</span>
                     </td>
-                    <td class="font-semibold" style="color: var(--primary);">
+                    <td class="font-semibold" style="">
                         {{ card.pack_id }}
                     </td>
                     <td>
@@ -686,7 +688,7 @@ function storeCardsData() {
             taxParts: parseFloat(row.dataset.taxParts) || null,
             domicile: row.dataset.domicile || '',
             seniority: row.dataset.seniority || '',
-            contractType: row.dataset.contractType || '',
+            companyType: row.dataset.companyType || '',
             hasRib: row.dataset.hasRib === 'true',
             hasQrCode: row.dataset.hasQrCode === 'true',
             identityScan: row.dataset.identityScan === 'true',
@@ -753,7 +755,6 @@ function applyAdvancedFilters() {
         documentType: document.getElementById('filterDocumentType')?.value || '',
         country: document.getElementById('filterCountry')?.value || '',
         civility: document.getElementById('filterCivility')?.value || '',
-        status: document.getElementById('filterStatus')?.value || '',
         birthYearFrom: parseInt(document.getElementById('filterBirthYearFrom')?.value) || null,
         birthYearTo: parseInt(document.getElementById('filterBirthYearTo')?.value) || null,
         incomeFrom: parseFloat(document.getElementById('filterIncomeFrom')?.value) || null,
@@ -761,7 +762,7 @@ function applyAdvancedFilters() {
         taxParts: parseFloat(document.getElementById('filterTaxParts')?.value) || null,
         domicile: document.getElementById('filterDomicile')?.value || '',
         seniority: document.getElementById('filterSeniority')?.value || '',
-        contractType: document.getElementById('filterContractType')?.value || '',
+        companyType: document.getElementById('filterCompanyType')?.value || '',
         personTypes: []
     };
     
@@ -771,6 +772,15 @@ function applyAdvancedFilters() {
     }
     if (document.getElementById('filterTypeMaghrebin')?.checked) {
         advancedFilters.personTypes.push('Maghrébin');
+    }
+    if (document.getElementById('filterTypeLatino')?.checked) {
+        advancedFilters.personTypes.push('Latino');
+    }
+    if (document.getElementById('filterTypeAsiatique')?.checked) {
+        advancedFilters.personTypes.push('Asiatique');
+    }
+    if (document.getElementById('filterTypeIndien')?.checked) {
+        advancedFilters.personTypes.push('Indien');
     }
     
     // Get boolean filters
@@ -829,11 +839,6 @@ function applyCombinedFilters(basicFilters, advancedFilters = null) {
                 matches = false;
             }
             
-            // Status from advanced filters (overrides basic if set)
-            if (advancedFilters.status && card.status !== advancedFilters.status) {
-                matches = false;
-            }
-            
             // Birth year range
             if (advancedFilters.birthYearFrom && card.birthYear && card.birthYear < advancedFilters.birthYearFrom) {
                 matches = false;
@@ -865,8 +870,8 @@ function applyCombinedFilters(basicFilters, advancedFilters = null) {
                 matches = false;
             }
             
-            // Contract type
-            if (advancedFilters.contractType && card.contractType !== advancedFilters.contractType) {
+            // Company type
+            if (advancedFilters.companyType && card.companyType !== advancedFilters.companyType) {
                 matches = false;
             }
             
@@ -929,7 +934,6 @@ function resetAdvancedFilters() {
     document.getElementById('filterDocumentType').value = '';
     document.getElementById('filterCountry').value = '';
     document.getElementById('filterCivility').value = '';
-    document.getElementById('filterStatus').value = '';
     document.getElementById('filterBirthYearFrom').value = '';
     document.getElementById('filterBirthYearTo').value = '';
     document.getElementById('filterIncomeFrom').value = '';
@@ -937,11 +941,14 @@ function resetAdvancedFilters() {
     document.getElementById('filterTaxParts').value = '';
     document.getElementById('filterDomicile').value = '';
     document.getElementById('filterSeniority').value = '';
-    document.getElementById('filterContractType').value = '';
+    document.getElementById('filterCompanyType').value = '';
     
     // Reset checkboxes
     document.getElementById('filterTypeBlack').checked = false;
     document.getElementById('filterTypeMaghrebin').checked = false;
+    document.getElementById('filterTypeLatino').checked = false;
+    document.getElementById('filterTypeAsiatique').checked = false;
+    document.getElementById('filterTypeIndien').checked = false;
     document.getElementById('filterHasRib').checked = false;
     document.getElementById('filterHasQrCode').checked = false;
     document.getElementById('filterIdentityScan').checked = false;
